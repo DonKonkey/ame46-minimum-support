@@ -1,0 +1,1225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.99in,right=0.99in,top=1in,bottom=0.98in,headheight=17pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F3E}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{slate}{HTML}{415C69}
+\definecolor{ruleink}{HTML}{91B6B4}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Minimum support of absolutely maximally entangled states of four six-level systems},
+ pdfsubject={Proposed computer-assisted proof. Research preprint, version 1. See AI disclosure.},
+ pdfauthor={Tyler Goodell},pdfkeywords={AME(4,6), 2-unitary matrices, sparse tensors, quantum combinatorial designs}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\AME}{\mathrm{AME}(4,6)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathrm{I}}
+\newcommand{\X}{\{0,1,2,3,4,5\}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\file}[1]{\textsf{\small #1}}
+\makeatletter
+\def\ps@draftpaper{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\color{slate}\textbf{Tyler Goodell}\hfill Minimum support of AME(4,6)}\vskip5pt\color{ruleink}\hrule height .4pt}}%
+ \def\@oddfoot{\vbox{\color{ruleink}\hrule height .4pt\vskip6pt\hbox to\textwidth{\sffamily\footnotesize\color{slate}Preprint v1, unrefereed\enspace /\enspace 22 December 2026\hfill\thepage}}}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpaper{\ps@draftpaper\def\@oddhead{}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -.4ex minus -.3ex}{1.1ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.3ex minus -.2ex}{.8ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{draftpaper}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt plus .4pt minus .35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\linespread{1.035}
+\widowpenalty=7000
+\clubpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\begin{document}
+\thispagestyle{firstpaper}
+\pdfbookmark[1]{Title and abstract}{title}
+\noindent{\color{sea}\sffamily\small\bfseries QUANTUM INFORMATION\hfill PREPRINT v1\enspace / \enspace 22 DECEMBER 2026}\par
+\vspace{3pt}{\color{sea}\hrule height 1.1pt}
+\vspace{13pt}
+{\noindent\fontsize{21}{25}\selectfont\bfseries\color{ink}Minimum support of absolutely maximally\\entangled states of four six-level systems\par}
+\vspace{9pt}
+{\noindent\large Tyler Goodell\par}
+{\noindent\small Independent researcher and project lead, Vilonia, Arkansas, USA\par}
+\vspace{7pt}
+{\small\noindent\textbf{AI disclosure.} Under Tyler Goodell's direction, generative AI developed the mathematical arguments, wrote and ran the code, and drafted this paper. The proposed proof awaits independent human review. See Section~10.2 for contributions and limitations.\par}
+\vspace{8pt}{\color{ruleink}\hrule height .5pt}\vspace{9pt}
+{\small\noindent\textbf{Abstract.}
+How few coordinates can be nonzero in an absolutely maximally entangled state of four six-level systems? We give a computer-assisted argument for a minimum of 60 over complex states and local orthonormal product bases. The upper bound is known. For the lower bound we first bound the number of coefficients of modulus $1/6$ by 19, with no restriction on total support. Deleting these coefficients leaves three unitary matrices with a common set of tensor entries. If the support is at most 59, their common order $p$ lies between 17 and 23, and each has at most $2p+6$ nonzero entries. We classify the small exceptional blocks and test their consistency across reshaping. The largest excess is handled by projecting the squared moduli onto three parties and enumerating the possible classical cells via perfect matchings. A final search rejects all 618,171 resulting candidate domains. Source code, transcripts and additional tests accompany the argument.\par}
+\vspace{5pt}
+{\small\noindent\textbf{Keywords.} Absolute maximal entanglement, 2-unitary matrices, sparse tensors, orthogonal Latin squares.\par}
+
+\section{The question}\label{sec:intro}
+Let $\psi$ be a unit vector in $(\C^6)^{\otimes 4}$. It is an $\AME$ state if every two-party reduced density matrix is $I_{36}/36$. For local orthonormal bases $\mathcal B_A,\ldots,\mathcal B_D$, let $s_{\mathcal B}(\psi)$ count nonzero coefficients in their tensor product. We study
+\[
+        s_*=\min_{\psi\ \mathrm{an}\ \AME\ \mathrm{state}}
+                    \ \min_{\mathcal B} s_{\mathcal B}(\psi).
+\]
+Local unitary changes preserve the marginal conditions. The same minimum is therefore obtained by varying all complex AME states in fixed coordinates. An arbitrary product expansion need not use a common local basis, so its length measures a different quantity.
+
+\begin{theorem}[Proposed computer-assisted result]\label{thm:main}
+The minimum is $s_*=60$. Equivalently, every complex 2-unitary matrix of order $36$ with local dimensions $6$ and $6$ has at least $60$ nonzero entries, and equality occurs.
+\end{theorem}
+
+A permutation matrix meeting all three unitarity constraints would supply a pair of orthogonal Latin squares of order six, which is impossible \cite{Stinson}. Rather et al.\ \cite{Rather} established existence of $\AME$ states by solving the quantum version of Euler's thirty-six officers problem. Real solutions with 60 nonzero entries have since appeared in work by Pandya \cite{Pandya}, Bruzda \cite{Bruzda} and Rather \cite{Real}. Pandya's discussion gives a lower bound of 38 and asks whether the gap to 60 can be closed. Our proof uses the explicit witness in Table~I of \cite{Pandya} and addresses optimality. The project notes mention a possible earlier lower bound of 44 \cite{Dexter}. We could not verify that report. The proof is independent of it, and we make no priority claim.
+
+The obstacle is that a small support may contain both isolated entries and blocks of coefficients with unrestricted complex phases. We first restrict the isolated entries using the geometry of low-dimensional slices. We then exploit the fact that the same support must realize three sparse unitary matrices at once. All numerical counts in the exclusion argument are integer counts. Failure of a necessary support condition is conclusive for the corresponding branch. Survival would require further analysis.
+
+\section{Pair projections and elementary obstructions}\label{sec:basic}
+
+Write $A,B,C,D$ for the parties and $X=\X$ for each alphabet. Let $T=6\psi$ in fixed coordinates. A \emph{word} $abcd$ denotes a nonzero entry of $T$, of \emph{weight} $|T_{abcd}|^2$. Grouping two coordinates against the other two gives the three splits
+\[
+                       AB\mid CD,\qquad AC\mid BD,\qquad AD\mid BC .
+\]
+In each split, its $36\times36$ matrix $U$ satisfies $UU^\dagger=I_{36}$ by the marginal condition. These three unitarities define the 2-unitary property in Theorem~\ref{thm:main}. Either side may serve as the row index, giving six orientations.
+
+A \emph{line} fixes a pair of parties and one label in each. Its degree counts its words and its weight is one. A word of weight one is \emph{classical}. It occupies its six lines alone. Conversely a singleton line forces a classical word. A set of classical words is a \emph{packing}, meaning that no two repeat a pair of labels in the same two positions. A packing of 36 words, indexed by $AB$, gives two Latin squares in $C,D$, orthogonal since every $CD$ pair occurs exactly once.
+
+Let $s$ be total support and $t$ the number of classical words. Call a line \emph{free} if it contains no classical word. On deleting the classical rows and columns in any orientation, the remaining unitary has order $p$. The counts satisfy
+\begin{equation}\label{eq:count}
+ p=36-t,\qquad h=s-36-p,\qquad s-t=2p+h,\qquad h\ge0.
+\end{equation}
+Indeed, every residual line has degree at least two. The integer $h$ measures the total excess over two entries per row. Each symbol $x$ has
+\[
+                k(x)=6-\#\{\text{classical words using }x\}
+\]
+free partners in \emph{each} other party. It also has this much residual weight. The six values in a party sum to $p$. A saturated symbol has $k=0$. The value $k=1$ is impossible because its unique partner in each other party would force a single residual word.
+
+\begin{lemma}[Conflict test]\label{lem:conflict}
+Given a packing proposed as the entire classical set, let $S$ contain all possible residual words, with extra candidates allowed on free lines. In any orientation, if two rows of $S$ have exactly one common column, the corresponding entries cannot both occur. Every free line must contain a compatible pair. Every position common to all compatible pairs on that line is mandatory.
+\end{lemma}
+\begin{proof}
+Two true rows meeting in just one position have a nonzero inner product. Record the resulting incompatible pairs in all six orientations. Every two-subset of the actual support on a free line must avoid those conflicts, and such a subset exists. This proves both assertions, including the case of degree greater than two.
+\end{proof}
+
+\begin{lemma}[Binary obstruction]\label{lem:binary}
+There is no $\mathrm{AME}(4,2)$ state. In particular a part of the scaled tensor supported on two symbols per party cannot give isolated unitary $4\times4$ restrictions in all three splits.
+\end{lemma}
+\begin{proof}
+For a normalized pure state on four parties, let $F_i$ exchange party $i$ between two copies. Expanding the expectation of the positive operator $\prod_i(I-F_i)$ on the two copies gives
+\begin{equation}\label{eq:swap}
+  0\le 2-2\sum_i\Tr(\rho_i^2)+\sum_{i<j}\Tr(\rho_{ij}^2).
+\end{equation}
+Indeed the factors commute, a partial swap has expectation equal to the corresponding marginal purity by contraction of the indices, and complementary purities agree. Binary absolute maximal entanglement gives $2-8/2+6/4=-1/2$. A restriction as stated would yield such a state on division by two.
+\end{proof}
+
+\begin{lemma}[Ternary mass bound]\label{lem:cube}
+Choose any three labels in each party. The weight in their Cartesian product is at most six.
+\end{lemma}
+\begin{proof}
+Let $r$ count chosen coordinates of a word. The sums of $1,r,\binom r2$, weighted over the full tensor, are $36,72,54$ by the one- and two-party marginals. Thus the weighted sum of $(r-1)(r-2)/2$ is 18. Its values are nonnegative integers, with value three when $r=4$.
+\end{proof}
+\section{Low-dimensional slices and saturated symbols}\label{sec:base}
+We first rule out $t\ge23$ without a bound on $s$. The slice and rounding lemmas will also be used for smaller $t$.
+
+\subsection{From small slices to product vectors}
+Fix $A=a$ and remove the classical words in that slice. Write $k=k(a)$. On the remaining $k$ labels in each of $B,C,D$, the unnormalized one-party marginals of the residual slice are identities. For instance the $D$ marginal is the Gram matrix, up to conjugation, of $k$ orthonormal rows in $AD\mid BC$. Thus the $BC$ marginal is a rank-$k$ orthogonal projector $R$ with both partial traces equal to $I_k$. Across different $a$ these projectors have orthogonal ranges. Together with the $BC$ coordinate vectors of all classical words they resolve the identity on $BC$. The same argument applies to $BD$ and $CD$.
+
+\begin{lemma}\label{lem:plane}
+If $k=2$, the residual slice is a sum of two unit product triples, with the factors in each party orthonormal and supported on its two available labels.
+\end{lemma}
+\begin{proof}
+Identify the range of $R$ with a plane of complex $2\times2$ matrices. For a basis $M,N$, the homogeneous polynomial $\det(xM+yN)$ has a projective zero over $\C$, including the case where it vanishes identically. The corresponding nonzero rank-one matrix gives a unit product vector after normalization. Take local coordinates making it $|00\rangle$. Since the partial traces of $R$ are identities, the other unit vector completing an orthonormal basis of the plane has both marginals $|1\rangle\langle1|$. It is $|11\rangle$ up to phase. Expanding the slice in this basis gives orthonormal $D$ factors because the $BC$ marginal is $R$.
+\end{proof}
+
+If $p\le13$ and $A$ has no saturated label, all six values $k(a)$ are two with at most one three. For a three-label slice its projector $R$ on $BC$ is the identity minus a sum of mutually orthogonal product projectors by Lemma~\ref{lem:plane}. Partial transposition conjugates one factor of each product and preserves pairwise orthogonality. Thus $R$ has positive partial transpose, also after restriction to its $3\times3$ coordinate space. There $R/3$ has rank three and both local ranks three. The low-rank separability theorem of Horodecki et al.\ \cite[Theorem~1]{HLVC} shows that it is separable.
+
+Write $R$ as a sum of unit product projectors with factors $b_i,c_i$ and positive weights $w_i$. With $R_B=\Tr_C R$ we have
+\[
+ 0=\Tr(R_B^2)-\Tr(R^2)
+   =\sum_{i,j}w_iw_j|\langle b_i,b_j\rangle|^2
+       \big(1-|\langle c_i,c_j\rangle|^2\big).
+\]
+All summands are nonnegative. Applying this also with $B,C$ exchanged shows that distinct product rays, after merging duplicates, are orthogonal in both factors. Since $R$ is a rank-three projector, exactly three terms occur, of weight one each. As in the two-dimensional case the $D$ factors are orthonormal.
+
+\subsection{A simultaneous assignment of labels}
+A ray is a one-dimensional subspace. We use the same label for every occurrence of a ray in a given party.
+\begin{lemma}\label{lem:round}
+Consider any finite family of rays in $\C^6$ supported on at most two coordinate labels, together with at most one exceptional orthonormal basis of a three-label coordinate space. Each ray can be assigned a label in its support so that perpendicular rays get distinct labels. Without the exceptional basis, the assignments on each perpendicular pair of rays of exact two-label support can be reversed independently.
+\end{lemma}
+\begin{proof}
+Choose a nonzero permutation diagonal of the exceptional basis matrix using the determinant expansion. Permute its columns accordingly and extend by the other coordinate vectors to obtain a unitary $V$ with nonzero diagonal. Use $V=I$ if there is no exception. Assign column $i$ to $i$. Every principal minor of size two is nonzero. Within a three-block this follows from the complementary diagonal cofactor identity $V^{-1}=V^\dagger$ on the block, and across blocks it follows from the diagonal.
+
+Keep the labels of coordinate rays. In each plane $\{i,j\}$, pair every ray of exact support $\{i,j\}$ with its unique perpendicular in the plane, adjoining a missing partner if needed. Give them opposite labels. Within such a pair, a ray perpendicular to column $i$ must receive $j$, and a ray perpendicular to column $j$ must receive $i$. No ray is perpendicular to both columns by the principal minor property. The two partners cannot both be perpendicular to one of these columns since its diagonal entry is nonzero. The constraints are thus consistent, including when a ray itself is a column. In the mixed case with $i$ inside the exceptional block and $j$ outside, the ray has nonzero overlap with column $i$ from coordinate $i$ alone, and likewise with column $j$. Rays on different exact two-label supports meeting in one coordinate cannot be perpendicular. Disjoint supports cause no conflict. With $V=I$ neither orientation of any such pair is forced.
+\end{proof}
+
+Apply the lemma separately to $B,C,D$ in the unsaturated case above. On each of $BC,BD,CD$ the 36 product vectors from the slice decompositions and the classical words form an orthonormal basis. Orthogonal products have a perpendicular factor, so the rounded pairs are all different. Pairs involving $A$ are distinct by orthonormality within each slice. This gives a packing of 36, impossible by \cite{Stinson}.
+
+\subsection{Enumeration when all parties have a saturated symbol}
+\begin{lemma}\label{lem:stars}
+If each party has a saturated symbol and $t\ge20$, the domain enumeration below has the following multiplicities after forced insertions. Only the indicated values of $t$ occur.
+\[
+\begin{array}{c|rrrrrr}
+t&20&21&22&24&25&32\\ \hline
+\text{branches}&3\,265&2\,404&1\,400&480&420&14\,076
+\end{array}
+\]
+\end{lemma}
+\begin{proof}[Enumeration]
+Choose saturated $A=0$ and normalize its words to $(0,i,i,i)$ by independent permutations. Simultaneously permute $B,C,D$ to make a saturated $B$ label zero. On that label the remaining words may be written $(i,0,i,\pi(i))$, $1\le i\le5$, by relabeling $A$. A fixed point of $\pi$ repeats a $CD$ pair. Simultaneous relabeling of the nonzero symbols acts by conjugation, so use one five-cycle and one permutation of cycle type $(3,2)$. Try all choices of the marked saturated $C,D$ labels. Complete every uncovered pair incident with either by trying every classical word on that pair without a repeated pair.
+
+At every stage the candidate words avoid all occupied pairs. Discard a node with an uncovered line lacking a candidate. A sole candidate is necessarily classical, so insert it and iterate to closure. At a closed node test the existing packing as final and also branch on additional classical words. Require just the freely chosen additions to increase in a fixed word order. For any target packing the least unforced missing word can always be chosen next because forced words must belong to the target. This proves coverage, even when a late insertion forces an earlier word. Two implementations in the supplement compare the entire multisets of candidate lists at $t\ge20$. These counts include multiplicities from marked symbols and choices of representatives.
+\end{proof}
+
+Every domain at $t=24$ lacks a compatible pair on some free line. At $t=25$ each domain has 44 candidates, 114 forbidden pairs and 32 mandatory words including 24 forbidden pairs. Lemma~\ref{lem:conflict} rules out both values. At $t=32$ the residual domain is a binary four-party cube. All four remaining lines in each projection must be its four binary pairs, so Lemma~\ref{lem:binary} applies.
+
+\begin{lemma}\label{lem:base}
+Every complex $\AME$ state has $t\le22$ in every local orthonormal product basis.
+\end{lemma}
+\begin{proof}
+If $t\ge23$, then $p\le13$. A party without a saturated symbol gives the impossible rounded packing above. Otherwise Lemma~\ref{lem:stars} and the subsequent tests exhaust the possibilities.
+\end{proof}
+\section{A bound on the number of classical words}\label{sec:packing}
+
+Fix an AME state and choose local bases maximizing $t$. This maximum
+exists since $t$ takes only finitely many values. By Lemma~\ref{lem:base}
+it suffices to exclude $t=22,21,20$ at such a maximum. We impose no
+restriction on $s$. All counts below include search multiplicities.
+
+\subsection{Two tests on candidate domains}
+
+A domain contains all possible nonzero residual words and may contain
+additional words on free lines. We require at least two candidates on
+each free line in each of the six orientations. Consequently the number
+of distinct partners of a label $x$ in any other party, read from the
+domain, is exactly $k(x)$. We use the two failures of
+Lemma~\ref{lem:conflict} in order, first a line with no compatible pair,
+then two incompatible forced words.
+
+We can also exclude a domain by a \emph{rotation}. Suppose all candidates
+on a free line agree in a third coordinate, and all their labels in the
+fourth coordinate have $k=6$. The coefficients there form a unit vector
+in the span of labels unused by the classical words. A local unitary on
+this span, extended by the identity, takes the vector to a coordinate
+vector. This preserves the original classical words and gives a new one,
+contrary to maximality. The support may increase.
+
+\begin{lemma}\label{lem:binaryline}
+Choose two labels in each party. In any one orientation, at most two
+distinct free lines can have all their candidates inside the resulting
+$2\times2\times2\times2$ box.
+\end{lemma}
+\begin{proof}
+Restrict the residual tensor to the box and let $W$ be its weight.
+Three such lines give $W\geq 3$. Each flattening of the restriction is
+a submatrix of the residual unitary with possible zero padding, hence a
+contraction. After division of the tensor by $\sqrt W$, each two-party
+marginal $\rho_{ij}$ has largest eigenvalue at most $1/W$ and therefore
+purity at most $1/W$. Each single-party purity is at least $1/2$.
+
+On two copies of this normalized pure state, let $F_i$ swap the two
+copies of party $i$. The operators $I-F_i$ are positive and commute.
+Expanding the expectation of their product, using the swap identity for
+purity and equality of complementary purities, gives
+\[
+ 0\leq 2-2\sum_i\operatorname{tr}(\rho_i^2)
+        +\sum_{i<j}\operatorname{tr}(\rho_{ij}^2)
+ \leq 2-8\cdot\tfrac12+6/W\leq 0 .
+\]
+Thus $W=3$. The four unnormalized row weights in the indicated
+orientation are then $1,1,1,0$ in some order. Either party indexing the
+rows has normalized diagonal $(2/3,1/3)$ up to order, giving purity at
+least $5/9$. This contradicts equality.
+\end{proof}
+
+\subsection{A saturated label in every party}
+
+The domains of Lemma~\ref{lem:stars} give the following counts under
+Lemma~\ref{lem:conflict}.
+\begin{center}
+\begin{tabular}{crrrr}
+\hline
+$t$ & Domains & No compatible pair & Forced conflict & Remaining\\
+\hline
+22 & 1,400 & 1,384 & 16 & 0\\
+21 & 2,404 & 2,332 & 72 & 0\\
+20 & 3,265 & 3,260 & 0 & 5\\
+\hline
+\end{tabular}
+\end{center}
+In each of the five remaining domains the sorted degrees in every party
+are $(0,2,2,4,4,4)$, and every candidate contains at most one degree-two
+label. Mark the eight degree-two labels. Each carries weight two, so
+their slices account for the entire residual weight $16$ without
+overlap. Every nonzero residual word belongs to exactly one marked
+slice.
+
+By Lemma~\ref{lem:plane} each such slice contributes two unit product
+terms, including the fixed factor at the marked label. Together with the
+twenty classical words these give exactly $36$ terms. Absorb phases
+into the factors. For any split write the scaled flattening as
+\[
+ U=XY^{\mathrm T},\qquad
+ 1=|\det U|=|\det X|\,|\det Y|.
+\]
+Here the columns of $X$ and $Y$ are the unit product vectors on the two
+sides of the split. Both matrices are square of order $36$. Hadamard's
+inequality bounds both determinant moduli by one, so equality forces
+both sets of columns to be orthonormal. This works in all three splits
+for the same decomposition. Every local ray uses at most two labels.
+Lemma~\ref{lem:round} therefore rounds all the terms simultaneously,
+preserving distinctness on every pair of parties. The resulting $36$
+words would give two orthogonal Latin squares of order six, contrary
+to~\cite{Stinson}.
+
+\subsection{A party without a saturated label}
+
+Call this party $A$. Write a row as the set of triples in $B,C,D$
+at a fixed $A$ label. In each row with $k=2$ retain the four classical
+triples and use Lemma~\ref{lem:plane} to write the residual slice as
+two product triples. In every other row keep only the classical triples.
+For any two of $B,C,D$ the retained product vectors are orthonormal.
+For example, on $BC$ the two product vectors in one degree-two slice
+span its residual row space in the $AD$ versus $BC$ flattening, by
+orthonormality of their $D$ factors. Different $A$ labels give
+orthogonal spaces, including the classical rows of that flattening.
+Within each slice the retained factors in any single party are also
+orthonormal.
+
+Apply Lemma~\ref{lem:round} to obtain a packing with no repeated
+coordinate pair. Each of the $r$ degree-two rows is now complete, with
+two \emph{temporary} triples. The remaining rows are partial, possibly
+empty. Since the six degrees are at least two and sum to $36-t$,
+distributing $24-t$ extra units gives the entire list below. Each
+string records the six sorted degrees.
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$t$ & $r=5$ & $r=4$ & $r=3$ & $r=2$\\
+\hline
+22 & $222224$ & $222233$ & --- & ---\\
+21 & $222225$ & $222234$ & $222333$ & ---\\
+20 & $222226$ & $222235,\ 222244$ & $222334$ & $223333$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:reversal}
+For each complete row there is a transposition in one of $B,C,D$
+which can be applied to that row and a subset of the other complete
+rows while preserving the packing. In each affected row the two
+positions moved are exactly the temporary triples.
+\end{lemma}
+\begin{proof}
+Some residual local basis in the chosen row must have two rays of exact
+support $\{u,v\}$, since coordinate bases in all three parties would
+already give two more classical words. Reverse the assignment of this
+unordered perpendicular pair of rays throughout that party. This is
+another valid rounding. Any retained occurrence of either ray belongs
+to a complete row whose other residual ray in that party is its unique
+perpendicular in the same plane. Thus both occur together and the
+reversal acts as $(u\,v)$ exactly on the two temporary triples of
+each such row. All classical triples are unchanged.
+\end{proof}
+
+For each of the $3\binom62=45$ transpositions form a graph on the
+complete rows. Join two if changing just one creates a repeated pair
+with the other. This is symmetric since applying the transposition to
+both preserves compatibility. A valid change must be a union of
+components. Conversely a single component can be changed whenever its
+new pairs avoid the partial rows. Indeed, no edge crosses its boundary
+and the common transposition preserves all internal compatibilities.
+Thus for each row a component
+containing it and passing this test is a possible witness. It marks the
+two positions in each member carrying the transposed symbols.
+Lemma~\ref{lem:reversal} supplies such a witness at every complete row,
+with consistent marks on overlaps. The witnesses need never be
+applied simultaneously.
+
+\subsection{Enumeration with three or more complete rows}
+
+Normalize the first complete row to $(i,i,i)$ by independent label
+permutations. The second has triples $(i,x(i),y(i))$ for permutations
+$x,y$ with $i,x(i),y(i)$ pairwise distinct for each $i$. Simultaneous
+relabeling acts by conjugation on both permutations. Of $720^2$ ordered pairs, $21\,280$ are admissible.
+The $720$ simultaneous conjugations give $49$ orbits. Fill subsequent rows in increasing
+$B$ order, avoiding previously used $BC,BD,CD$ pairs and repeated
+labels within a row. The counts of ordered prefixes of lengths
+three, four and five are $26\,494$, $146\,286$ and $14\,904$.
+For a partial row of degree $k$ choose $6-k$ triples by the same rule,
+allowing skipped $B$ labels. Equal-sized partial rows may be ordered
+lexicographically by permuting $A$ labels.
+
+For $r=4,5$ keep packings with a witness for every complete row.
+Choose an uncovered row with fewest witnesses, breaking ties by row
+index. Branch over its witnesses consistent with all marks already
+made, cover their member rows, and repeat. Any genuine assignment
+extends along some branch by Lemma~\ref{lem:reversal}. Delete the
+marked triples. A label in $B,C,D$ now has degree equal to the number
+of partial rows omitting it plus the number of complete rows marking
+it. Reject any degree one. Form the domain of all words avoiding the
+six pairs of every remaining classical word and require at least two
+candidates per free line. The columns count successive stages, with
+both four-row profiles at $t=20$ combined.
+\begin{center}
+\small
+\begin{tabular}{ccrrrrr}
+\hline
+$t$ & $r$ & Packings & All witnessed & Assignments & $k\ne1$ & Domains\\
+\hline
+22 & 4 & 5,062,632 & 3,676,184 & 8,250,420 & 430,788 & 2,592\\
+22 & 5 & 16,020 & 16,020 & 336,384 & 0 & 0\\
+21 & 4 & 18,036,564 & 17,231,484 & 53,024,868 & 39,168 & 0\\
+21 & 5 & 13,896 & 13,896 & 449,928 & 0 & 0\\
+20 & 4 & 25,106,430 & 25,106,430 & 155,207,226 & 2,545,416 & 18,216\\
+20 & 5 & 14,904 & 14,904 & 900,792 & 0 & 0\\
+\hline
+\end{tabular}
+\end{center}
+For $t=22$ all $2\,592$ domains admit a rotation. Their sizes are
+$36,40,44$ with multiplicities $960,768,864$. For $t=20$ the forced
+conflict test eliminates $16\,872$ domains and rotations eliminate
+the other $1\,344$.
+
+For $r=3$ reduce the $26\,494$ prefixes to $575$ representatives.
+Try every ordering of the three complete rows and of the axes $B,C,D$.
+Restore the first row to the diagonal by sending the three labels of
+each triple to its index. The remaining freedom is simultaneous
+relabeling. Try all such maps taking the second row to its chosen
+representative, retaining a least pair of second and third rows.
+Compare rows by their six digits $6c+d$ in increasing $B$ order.
+
+The partial row sizes are $(3,3,3)$ at $t=21$ and $(3,3,2)$ at $t=20$.
+Store with each partial row the set of witnesses for each complete row
+that avoid its pairs. Combine partial rows with disjoint pair sets,
+intersecting the witness sets and requiring each intersection to remain
+nonempty. There are $332\,339$ eligible size-three rows and
+$23\,283\,679$ unordered pairs of them. For a completed packing,
+choose one surviving witness per complete row and use its marks only
+in that row. Ignoring disagreements elsewhere enlarges the search.
+Apply the degree and domain checks above.
+\begin{center}
+\small
+\begin{tabular}{crrrrrr}
+\hline
+$t$ & Packings & $k\ne1$ & Domains & No pair & Forced conflict & Left\\
+\hline
+21 & 109,306,806 & 4,698,498 & 1,511 & 171 & 80 & 1,260\\
+20 & 483,875,599 & 87,295,491 & 965 & 85 & 878 & 2\\
+\hline
+\end{tabular}
+\end{center}
+For $t=22,21$ a second implementation of the witness test tries all
+nonempty subsets of complete rows for each transposition and keeps the
+inclusion-minimal valid ones. These are exactly the admissible components.
+Reversing the permutation list used to select second-row representatives
+in these runs gives the same counts.
+
+The two remaining $t=20$ domains admit rotations. At $t=21$, for each
+degree-two $A$ label take its partner sets as the three other binary
+alphabets and try every second $A$ label. Count the projected pairs
+represented inside the box and absent outside. In $1\,242$ domains
+of size $60$ some box captures at least three such lines on one side
+of each split, more than required by Lemma~\ref{lem:binaryline}.
+The other $18$ domains have size $42$ and admit rotations.
+
+\subsection{Two complete rows at twenty classical words}
+
+Every party lacking a saturated label must now have profile $223333$.
+Fix one such party $A$ and choose $B$ among the others with the most
+saturated labels. We can work directly with the twenty classical
+positions in the $AB$ grid.
+
+Generate the graph of free $AB$ pairs by choosing row neighborhoods
+of sizes $2,2,3,3,3,3$, with six-bit masks nondecreasing within each
+size. Reject a column degree of one and, when all columns are nonempty,
+any degree above three. For each permutation of rows within size
+classes, sort the column masks, then retain the least resulting list
+of row masks. This covers all row and column relabelings allowed by
+the profile. There are $378$ graphs, with $105,235,36,2$ respectively
+having $0,1,2,3$ saturated $B$ labels.
+
+Color the twenty complementary cells by $C$ labels in row-major order,
+without repetition in a row or column. Introduce unused colors in order
+of first occurrence. Let $S_a,T_b$ be the colors still available in
+row $a$ and column $b$. These sets can only shrink. Each free edge
+$ab$ needs a nonempty intersection $S_a\cap T_b$. After assigning a
+cell in column $b$, test this condition in that column up to the
+current row. On completing a row, every color left in $S_a$ must
+belong to some $T_b$ at a free neighbor. After the final profile test
+require coverage in both directions and recheck all intersections.
+The final color deficits, six minus their respective counts, must avoid
+one and have at most as many zeros as in $B$. If none is zero, the
+profile must be $223333$. Only when $B$ has no saturated label do we apply the following
+three early tests, since then $223333$ is required. Reject a running
+deficit below two, more than two deficits at two, or, at a row boundary,
+a deficit above three plus the number of remaining rows.
+
+For each free edge initialize $M_C(ab)=S_a\cap T_b$. The weight of
+the triple $abc$ is the sum of residual weights over $d$. These
+nonnegative triple weights sum to one at every free $AB,AC,BC$ pair.
+Whenever only one triple remains at a pair, its weight must be one.
+Remove all other triples sharing any of its pairs. Iterate on rows and
+columns until stable, rejecting an empty choice or incompatible
+requirements. This argument allows fractional weights. Record the set
+$F_C$ of edges with singleton $M_C(ab)$. The same list of colorings
+serves for $D$.
+
+Require $F_C\cap F_D=\varnothing$, since a common edge could support
+only one word. By exchanging $C,D$ we may take $|F_C|\leq8$. When
+both sets have size at most eight, order their masks numerically.
+For the two graphs with three saturated $B$ labels, omit this mask
+ordering. Instead minimize the $C$ coloring under permutations of rows
+and columns with identical neighborhoods, renaming colors by first
+use. These permutations act on both colorings and preserve the number
+of singleton edges. Leaving $D$ unrestricted under this symmetry
+retains a representative of every feasible pair.
+
+Reject two cells equal in both colors by intersecting the sets of
+equal-color cell pairs. For each remaining combination use at $ab$
+all of $M_C(ab)\times M_D(ab)$ except the occupied classical $CD$
+pairs. The single-color counts after the partial tests, final profile
+test and triple propagation are respectively $2\,968\,506\,983$,
+$652\,313\,488$ and $44\,740\,514$. Of $4\,250\,050\,064$ combinations
+tested, $5\,036\,398$ avoid a classical $CD$ collision and $719$ give
+two or more candidates on every free line. Of these, $556$ lack a
+compatible pair, $157$ have conflicting forced words and the last six
+admit rotations.
+
+\begin{proposition}\label{prop:cap}
+In any local orthonormal product basis of a complex $\mathrm{AME}(4,6)$
+state, $t\leq19$, regardless of support.
+\end{proposition}
+\begin{proof}
+The saturated and unsaturated cases above exclude all three remaining
+values of the maximum allowed by Lemma~\ref{lem:base}. The bound
+therefore holds in every basis.
+\end{proof}
+\section{Reduction to six excess values}\label{sec:orders}
+From now on suppose that $s_*<60$ and fix a state and basis attaining that global minimum. Such a choice exists since support is integer valued and the set is nonempty \cite{Rather}. A smaller realization could use a different state. The maximization of $t$ in \secref{sec:packing} is no longer in force. Proposition~\ref{prop:cap} applies to this basis, so
+\[
+                  17\le p,\qquad p+h\le23.
+\]
+
+\subsection{Blocks of one matrix}
+In a single residual matrix form the bipartite graph of nonzero positions, on row and column vertices. A connected block is square since orthonormality bounds the number of its rows by the number of columns and conversely. In a block of order $m$ with $N$ nonzeros put $e=N-2m$. The block excesses sum to $h$ in every split.
+
+\begin{lemma}\label{lem:order}
+An order-two block is a full square of excess zero. A block of larger order has excess at least two. For $e=2,3$ its order is three, and for $e=4,5$ its order is four.
+\end{lemma}
+\begin{proof}
+A connected unitary of order at least two has minimum degree two because a singleton isolates a unit entry. In a block of order $m>2$ a degree-two row meets columns with identical neighborhoods, since a second row cannot meet just one of them. Their degree $d$ is at least three, or they give a separate square. Mix the two columns by a unitary taking the chosen row to a coordinate row. All $d-1$ other two-entry restrictions are perpendicular to it and preserve their nonzero norms, so each becomes a singleton on the other column. Deleting the isolated row and column leaves a connected unitary, as the columns have merged with all remaining neighbors preserved. Its parameters are
+\[
+                  m'=m-1,\quad N'=N-(d+1),\quad e'=e-(d-1).
+\]
+The transposed operation is identical. This is a classification argument inside one matrix. It requires no change to the state in another split.
+
+If $e<m$ there is a degree-two row, and the reduction drops excess by at least two. Nonnegativity gives the lower bound for $m>2$. For $e\le3$, order at least four would leave a block of order at least three and excess at most one. For $e=4$, order at least five would leave order at least four and excess at most two. For $e=5$, order at least six is excluded the same way. At order five and excess five, a degree-two line on either side is impossible by reduction. Every degree is then three. Each row omits two columns and each column is omitted twice. Any two omitted pairs must intersect, since disjoint pairs give rows overlapping just once. The two columns omitted by one row have only two omissions left between them, insufficient for the other four rows. Finally order three has at most nine entries.
+\end{proof}
+
+We call squares \emph{ordinary blocks} and larger blocks \emph{exceptional}. An order-three block with $e=2$ lacks one corner, while $e=3$ fills it. Excess one is impossible. Excess four splits as $4$ or $2+2$ and excess five as $5$ or $2+3$, both giving even total order. Excess six needs no classification. With the preceding bounds the full case list is
+\begin{center}
+\begin{tabular}{ccll}
+\hline
+$h$ & $p$ & Exceptional orders in each split & Exclusion\\ \hline
+0 & $18,20,22$ & none & \secref{sec:ordinary}\\
+2 & $17,19,21$ & $3$ & \secref{sec:small}\\
+3 & $17,19$ & $3$ & \secref{sec:small}\\
+4 & $18$ & $4$ or $3+3$ & \secref{sec:blocks}\\
+5 & $18$ & $4$ or $3+3$ & \secref{sec:blocks}\\
+6 & $17$ & unrestricted & \secref{sec:six}\\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Support searches across all splits}
+Each word occupies one cell in each split and one line in each projection $AB,AC,AD,BC,BD,CD$. Once all exceptional blocks are specified, an occupied line outside them needs exactly two words. Three occupied corners of an ordinary square force the fourth, by identical neighborhoods. Branch on a line occupied once by testing each possible second word and enforce these requirements in all three splits. A branch may be pruned when a line is overfull, an exceptional block is violated, or the total exceeds $p$ lines in an orientation or $2p+h$ words. These are monotone failures. A closed set has all its represented lines filled. No further residual word can meet any of those lines. We account separately for any unrepresented components.
+
+When $2p+h$ residual words have been placed with the required degrees, the remaining task is a classical exact cover. Make a list of all unused lines in the six projections. Select a line, try each word on it whose six lines remain unused, delete those six lines and repeat. Emptying the list gives a cover, and an uncovered line with no possible word kills the branch. Every valid classical remainder must follow one such path. Testing this at full residual size makes no classicality assumption about a shorter partial support. Search counts throughout are for the stated branching rules, not counts of inequivalent states.
+\section{Ordinary components and zero excess}\label{sec:ordinary}
+
+Join two residual words when they agree in at least two positions. A
+component is \emph{ordinary} if every line it meets contains exactly two
+words. Distinct components use disjoint sets of rows and columns in
+every flattening, even when they share individual labels. Thus a
+replacement within a component preserves all three unitarities if it
+gives a unitary on the same rows and columns in each split.
+
+\begin{lemma}\label{lem:ordinary}
+In any global support minimum, every ordinary component contains at
+least \(24\) words.
+\end{lemma}
+
+\begin{proof}
+Fix such a component. In each split it is a union of full \(2\times2\)
+squares by Lemma~\ref{lem:order}. Its size \(n\) is therefore divisible
+by four. The \emph{local degree} of a label is half its occurrence count
+in the component. This equals its number of partners in each other
+party, since each represented line occurs twice. Degree one would
+require two copies of the same word.
+
+\smallskip\noindent
+\emph{Agreement in three positions.}
+Suppose that \(aT\) and \(a'T\) both occur, with \(a\ne a'\) in party
+\(A\) and \(T\) a triple in \(BCD\). For \(b=T_B\), the rows \(ab,a'b\)
+share a column in the \(AB\mid CD\) split. The square supplies a second
+triple \(U\) with \(U_B=b\) occurring at both \(a,a'\). The same holds
+for \(C,D\). Close the family of triples under these moves from \(T\).
+Each used label in \(B,C,D\) occurs in exactly two triples of the
+family, linked by the corresponding move.
+
+Write \(z_T\) for the ratio of the coefficients at \(a'T\) and \(aT\).
+Orthogonality of the two columns of the square gives
+\(1+\overline{z_T}z_U=0\). The map \(z\mapsto-1/\overline z\) is a
+fixed-point-free involution, so the graph of moves is bipartite.
+Retain the word at \(a\) for one color and at \(a'\) for the other,
+with unit modulus. Each previously used line involving \(A\) now
+occurs once, since its two triples have opposite colors. Each used
+line avoiding \(A\) originally contained just the two versions of one
+triple and now occurs once as well. The family is thus replaced by
+permutation matrices on its own lines, reducing support. This
+contradicts minimality.
+
+\smallskip\noindent
+\emph{A degree-two label.}
+Put such a label at \(A=0\) and name its partners \(0,1\) in each
+other party. Its four triples cannot repeat a pair by the preceding
+argument. They therefore have the form
+\[
+             (b,c,b\mathbin{\oplus}c),\qquad b,c\in\{0,1\},
+\]
+after possibly interchanging the two \(D\) labels, where \(\oplus\)
+denotes addition modulo two.
+
+Each of the twelve \(BC,BD,CD\) pairs in this slice needs a second
+word, called its companion. Its \(A\) label is nonzero. The remaining
+label must lie outside the binary alphabet. Indeed, a binary
+companion would have odd parity in \(BCD\), so by flipping an even
+number of bits we may write it as \((a',0,0,1)\).
+Closing the squares through its \(CD,BD,BC\) pairs forces respectively
+the triples \(010,100,111\) at \(a'\). The eight words then use all
+four binary pair-values twice in every projection. They exhaust those
+lines and form an isolated unitary of order four in each split, in
+contradiction to Lemma~\ref{lem:binary}.
+
+The twelve companions are consequently distinct, giving a seed of
+sixteen words. For each fixed \(b\), the two \(CD\) pairs in row
+\((0,b)\) have the same other row \((a',b')\). The analogous statement
+holds at fixed \(c\) and fixed \(d\). Each original binary label in
+\(B,C,D\) occurs twice in the slice and four more times in companions
+that change one of the other two coordinates. In particular, in any
+word containing a local degree-two label, all three of its partners
+have local degree at least three.
+
+\smallskip\noindent
+\emph{Small sizes.}
+If all positive local degrees are at least three, each party uses at
+least three labels, giving \(n\ge18\). Otherwise \(n\ge16\) by the
+seed. At equality \(n=16\), each of \(B,C,D\) has exactly four
+occurrences outside the two original labels. Since each used label
+occurs at least four times, these give just one more label of degree
+two. Applying the seed argument again at this new \(B\) label shows
+that \(A\) too has degrees \(3,3,2\). The resulting ternary cube has
+weight at least eight, one unit for each of the eight represented
+lines of a fixed projection, contradicting Lemma~\ref{lem:cube}.
+
+There is also a direct local replacement at size sixteen. Label the
+degree-two symbol in each party zero. Each projection fills the
+\(3\times3\) grid except for \((0,0)\), by its row and column
+degrees. Take
+\[
+        (u,v,u+v,u+2v),\qquad
+        (u,v)\in\mathbb F_3^2\setminus\{(0,0)\}.
+\]
+Any two of the four linear forms are independent. These eight words
+with unit coefficients cover the same lines exactly once, decreasing
+support.
+
+At \(n=20\), each projection uses ten distinct pairs. At most one
+party can use three or fewer labels, since two such parties give at
+most nine pairs. In each of at least three parties the degrees sum to
+ten over at least four labels. At least two must be two, since
+\(2+3+3+3>10\). This requires at least \(3\cdot2\cdot4=24\)
+occurrences of degree-two labels, with at most one per word. This
+excludes twenty and proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:zero}
+A global support minimum with \(s<60\) cannot have \(h=0\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:cap}, \(p\ge17\). For \(h=0\) we have
+\(p\le23\) and every component is ordinary. The squares force \(p\)
+even, leaving \(p=18,20,22\). The corresponding residual sizes
+\(2p=36,40,44\) are all below \(48\), so Lemma~\ref{lem:ordinary}
+gives a single connected component. Its local degrees are the
+\(k(x)\). We describe the finite enumeration for these three sizes
+together.
+
+\smallskip\noindent
+\emph{Initialization at degree two.}
+Use the seed in Lemma~\ref{lem:ordinary}. In order
+\(B0,B1,C0,C1,D0,D1\), specify the six companion rows, each by a
+nonzero \(A\) label and an outside label in the indicated party.
+Naming \(A\) labels in order of first use gives the partitions of six
+positions into at most five classes, numbering
+\(1+31+90+65+15=202\). In each other party the two outside labels
+can be named \((2,2)\) or \((2,3)\) independently, since no classical
+words have been fixed. This gives \(202\cdot2^3=1{,}616\) initial
+choices before consistency checks. No further residual word at
+\(A=0\) is allowed.
+
+\smallskip\noindent
+\emph{Finding two degree-three slices.}
+Suppose there is no degree-two label. In a party without saturated
+labels all six degrees are at least three. Two must equal three
+because \(3+5\cdot4>22\). If every party has a saturated label,
+choose one in each party. The four sets of six classical words at
+these labels meet pairwise once. Their union has size at least
+\(24-6=18\), with strict inequality if any word belongs to three or
+more sets. Since \(t\le18\) here, the union contains all classical
+words and there is no triple intersection. The three pairwise
+intersections among the \(B,C,D\) sets use distinct \(A\) labels
+outside the selected \(A\) label, since any two already share a
+selected label. Each of the remaining two \(A\) labels occurs once
+in each of the \(B,C,D\) sets, in three distinct words. Both thus
+have degree three.
+
+\smallskip\noindent
+\emph{Initialization at degree three.}
+Name the two labels \(A=0,1\). At \(A=0\) normalize the three
+classical triples to \(333,444,555\). The six residual triples use
+each of \(0,1,2\) twice per coordinate and repeat no pair. Their
+\(BC\) graph is a six-cycle, the complement of a perfect matching.
+Equal \(D\) labels pair nonadjacent edges of the cycle. Number the
+edges cyclically. A pair of different index parities must be
+opposite, and there must be one or three such pairs since each
+parity class has size three. With just one opposite pair the other
+two pairs are determined. Rotations by two edges preserve the
+bipartition and act transitively on choices of an opposite pair.
+Thus independent label permutations give two representatives
+\[
+\begin{aligned}
+ R_1&=\{000,011,101,122,212,220\},\\
+ R_3&=\{000,011,102,121,212,220\}.
+\end{aligned}
+\]
+There are six choices of missing matching and six assignments of the
+\(D\) labels to the pairs. The two orbits therefore have sizes
+\(6\cdot3\cdot6=108\) and \(6\cdot1\cdot6=36\).
+
+At \(A=1\), choose three classical symbols in each coordinate, order
+the triples by \(B\), and permute the \(C,D\) symbols independently.
+Try all \(144\) residual patterns on the complementary alphabets.
+This tests \(\binom63^3(3!)^2\cdot144=41{,}472{,}000\) choices per
+representative. Reserve all lines of the six classical words,
+rejecting collisions. After the residual checks and forced insertions
+below, \(17{,}996\) and \(29{,}896\) choices respectively enter the
+recursive search.
+
+\smallskip\noindent
+\emph{Closure and completion.}
+Choose a line represented once and try every possible second word.
+Reject any use of a reserved line, a third occurrence on a line, or
+agreement in three positions. In each flattening force the fourth
+corner of every three-edge path, processing forced words in turn.
+Enforce the bounds of \(44\) words and \(22\) represented lines per
+projection. When branching, introduce unused labels in order within
+each party. A permutation of unseen labels fixes the prefix and the
+chosen line, and forced corners only recombine existing labels. For
+the two-slice search only \(A\) has unseen labels.
+
+When all represented lines are full, no connected extension is
+possible. At each target size remove the represented and reserved
+lines from the six projections. The remaining lines must be covered
+exactly once by classical words. Choose the first uncovered \(AB\)
+pair and try every uncovered \(CD\) pair for which the other four
+pairs are also uncovered. Delete those six pairs and recurse until
+all projections are empty or no choice remains. In the degree-two
+search the restriction on \(A=0\) has expired and all unused pairs
+there are eligible.
+
+The consolidated computation in \textsf{ordinary/check\_ordinary.py}
+gives the following branch counts. The middle columns count closures
+tested for a classical cover, including equivalent presentations.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Start & Search visits & \(36\) & \(40\) & \(44\) & With cover\\
+\hline
+Degree two & \(1{,}790{,}305\) & \(48\) & \(4{,}744\) & \(480\) & \(0\)\\
+Slice \(R_1\) & \(587{,}207\) & \(9{,}480\) & \(6{,}144\) & \(0\) & \(0\)\\
+Slice \(R_3\) & \(1{,}411{,}365\) & \(29{,}160\) & \(18{,}432\) & \(0\) & \(0\)\\
+\hline
+\end{tabular}
+\end{center}
+A second degree-two implementation propagates identical neighborhoods
+of paired rows and columns and branches in the cover test on a line
+with fewest candidates. It also bounds the sum of local degrees in
+each party by \(22\), charging a used label with \(m\) current
+occurrences at least \(\max(2,\lceil m/2\rceil)\).
+It reproduces the first row's closure and cover counts in
+\(1{,}913{,}678\) visits. Every possible support must reach one of
+the tested closures and admit a cover. None does.
+\end{proof}
+\section{One exceptional block of order three}\label{sec:small}
+For $h=2,3$, call a degree-three line \emph{high}. Every other residual line has degree two. If $n(x)$ counts residual words at a label $x$, the number of high neighbors of $x$ in any other party is
+\[
+                        \mu(x)=n(x)-2k(x).
+\]
+In each party these multiplicities sum to $h$. A label with $\mu>0$ will be called active. In either case, in any split, every high row meets every high column in an occupied entry.
+
+\subsection{Excess three}
+Here the exceptional block is full. In any occupied residual word a pair is high exactly when its complementary pair is high. We first show that every active label has multiplicity one.
+
+Suppose $a$ has at least two high neighbors in $B$. Choose $c$ with $ac$ high and then $d$ with $cd$ high. For every high neighbor $b$ of $a$, the pairs $ab,cd$ force the word $abcd$. Since $ac$ is high, $bd$ is high, so $\mu(d)\ge2$. Thus in $AD$ there are at most two active labels on either side. If one side has just one (multiplicity three), the other has at most two, giving fewer than three distinct high pairs. Both sides must have two, with multiplicities two and one. The two active $A$ labels share a high neighbor $d'$ in $D$.
+
+For any active $b$ choose $c'$ with $bc'$ high. For either active $A$ label $x$ the pairs $xd',bc'$ force $xbc'd'$. Hence $xb$ is high exactly when $c'd'$ is high, independently of $x$. The two $A$ labels have identical high neighborhoods in $B$, contradicting their different multiplicities.
+
+Each party now has three active labels, and the high pairs form perfect matchings. For each of the nine active $AB$ pairs, the $AC,BD$ matchings force a fully active word, as do the $AD,BC$ matchings. These two words agree for at most three pairs, since the $C$ partner of $a$ in $AC$ determines at most one $b$ in $BC$. At least three of the six non-high active $AB$ pairs therefore have two different forced words, exhausting those lines. The three high $AB$ pairs also have weight entirely on fully active words. These six lines give weight six in the active cube and the other three lines contribute positive weight, contradicting Lemma~\ref{lem:cube}.
+
+\subsection{Excess two}
+The two high rows and two high columns of the exceptional block form its \emph{core}. This has weight one, since the block has weight three, and its low row and low column of weight one each intersect at the missing corner.
+
+Each party has either two active labels of multiplicity one or one of multiplicity two. At most one party has the latter type since two such parties cannot have two distinct high pairs between them. Name the active labels $0,1$ or just $0$, putting a single active label in $A$ if one exists. Normalize the high relations $AB,AC,AD$ to $\{00,11\}$ in the first case or $\{00,01\}$ in the single-label case. Each of $BC,BD,CD$ is an equal or an unequal matching.
+
+Here is the whole test of the $2\cdot2^3$ choices. Let $H_i$ denote the high pairs in projection $i$ and $\bar i$ the complementary projection. Form the union $Q$ of the three cores by taking every binary word whose projections belong to $H_i,H_{\bar i}$ for some split. For each orientation $i$ discard the choice if either
+\[
+ \left|\{\bar i(w):w\in Q,\ i(w)\in H_i\}\setminus H_{\bar i}\right|>1
+ \quad\text{or}\quad
+ \#\{w\in Q:i(w)=y\}>2+\mathrm{1}_{\{y\in H_i\}}
+\]
+for any binary pair $y$. The first test uses the one extra column shared by the high rows, the second uses line capacities. Only the two-active-label case survives, with the last three matchings either all equal or all unequal. In the latter case flip the $A$ labels to make all six matchings unequal.
+
+With equal matchings $Q$ consists of the eight even-parity words. The low $AB$ rows $01,10$ contain four of them, exhausting both lines and giving weight two. Those four lie in the union of the other two cores, each of weight one, both also containing $0000$ and $1111$ of positive weight. This is impossible.
+
+With unequal matchings $Q$ consists of the six words with exactly two ones. Group these in three complementary pairs. Each core contains two of the three pairs and omits a different one, so each complementary pair has weight $1/2$. Every central entry has weight strictly less than $1/2$.
+
+In any split the extra low column of the exceptional block cannot be $00$ or $11$, since each already contains a central word in a low row and cannot also meet the two high rows. It cannot contain just one binary label either. In each of the two new words that label would agree with one of the high-row labels $01$ or $10$, giving an equal binary pair. Its degree-two line already contains a central entry of weight less than $1/2$. Both new words would then have weight greater than $1/2$ in the same column. Thus both extra labels are outside $\{0,1\}$, and the same holds for the extra row.
+
+\subsection{Closing the exceptional blocks at excess two}
+Each party contributes outside symbols to three extra lines. Up to permuting the outside symbols separately in each party, their equality patterns are $222,223,232,233,234$. The $5^4=625$ choices specify 18 distinct words, the six central words and twelve words with two outside symbols. All exceptional lines are now full.
+
+Run the square and cover search of \secref{sec:orders} on these initial sets. Words agreeing in three coordinates are allowed. One implementation immediately adds the required corners of three-edge paths and uses $AB$ order for exact cover. Another tests missing corners for legality, checks identical neighborhoods as lines fill, and uses a most constrained $AC$ line for exact cover. For the largest budget a faster version introduces an unused label only by its first available name. This is safe because a selected open line already uses named symbols, and a proposed word introduces at most one symbol per party. Multiplying by the number of choices of unseen symbols restores the counts. The two unrestricted runs also give the displayed histogram at order 21.
+\begin{center}
+\begin{tabular}{ccrrrrrr}
+\hline
+$p$ & Budget & 20 & 32 & 36 & 40 & 44 & Full covers\\ \hline
+17 & 36 & 1 & 24 & 1,296 & --- & --- & 0\\
+19 & 40 & 1 & 24 & 1,296 & 22,272 & --- & 0\\
+21 & 44 & 1 & 24 & 1,296 & 22,272 & 24,000 & 0\\ \hline
+\end{tabular}
+\end{center}
+The middle columns give every observed closed size. The size-20 closure fills nine lines in each projection on a ternary cube, of weight nine, contrary to Lemma~\ref{lem:cube}. Every other shorter closure leaves at most twelve words and only ordinary components could still be added. Lemma~\ref{lem:ordinary} excludes these. At the budget itself there is no classical exact cover.
+
+\begin{proposition}\label{prop:small}
+A global support minimum below 60 cannot have $h=2$ or $h=3$.
+\end{proposition}
+\begin{proof}
+The full block argument excludes excess three. The two core geometries and the closure tests exhaust excess two.
+\end{proof}
+\section{Exceptional blocks at order eighteen}\label{sec:blocks}
+
+Fix \(p=18\) and \(h\in\{4,5\}\). We seek \(36+h\) residual words and
+\(18\) classical words. In a split such as \(AB\mid CD\), the vertices
+are the occupied residual lines of the two projections, and each edge
+specifies one word. Call a vertex of degree two \emph{low} and one of
+larger degree \emph{high}. Its excess is its degree minus two. In each
+projection the excesses sum to \(h\).
+
+\subsection{Forms of the exceptional blocks}
+
+A low row has two neighboring columns with identical supports, since
+any row meeting just one of them would violate orthogonality. We call
+such columns twins. If either column is low, both are low. Applying
+the twin property to one of these columns shows that the two rows
+also have identical supports, giving an ordinary square. In an
+exceptional block both columns must therefore be high. The same
+reasoning applies after transposition.
+
+For fixed high lines and their excesses, a \emph{form} specifies all
+edges between high lines and records which pairs of high lines must
+each take one common low neighbor. The names of these low neighbors
+remain open. We derive all forms below, allowing transposition.
+
+\paragraph{Excess four.}
+By Lemma~\ref{lem:order}, the exceptional part consists of one block
+of order four or two blocks of order three, each of excess two.
+
+A single block has twelve entries. If all its lines are high, they
+all have degree three. Its four omissions form a permutation, giving
+\(24\) forms. Otherwise take a low row. Its twin columns have common
+degree \(d\geq 3\). The reduction in Lemma~\ref{lem:order} leaves a
+connected block of order three with excess \(4-(d-1)\geq 2\), so
+\(d=3\). The row omitted by both columns must occupy the other two
+columns and is also low. The remaining two rows supply eight entries
+and are full. Thus two high rows of excess two meet all four high
+columns of excess one. The two low rows partition these columns into
+pairs, giving three forms.
+
+Each order-three block of excess two is missing one corner. Its two
+high rows and two high columns meet in a full square. Each of those
+pairs also has a common low neighbor. Partition the four high lines
+on each side into two pairs and match the partitions across the split.
+This gives \(3\cdot3\cdot2=18\) forms. Thus a projection has either
+four high lines of excess one or two of excess two, and complementary
+projections cannot both have just two high lines.
+
+\paragraph{Excess five.}
+Lemma~\ref{lem:order} gives either one block of order four or two of
+order three with excesses two and three. In every case the two sides
+have the same number \(m\) of high lines and the same list of positive
+excesses.
+
+A block of order four has three omissions. If two share a row, its
+two occupied columns are twins. Both are full since only one omission
+remains. That omission lies in one of the other columns, each of which
+already misses the low row. Thus the degrees on both sides are
+\(4,4,3,2\). For this case \(m=3\), all nine edges between high lines
+occur, and on each side the two lines of excess two share a low
+neighbor. This gives one form. The same conclusion holds if two
+omissions share a column.
+
+Otherwise the omissions form a matching. Now \(m=4\), with excesses
+\(2,1,1,1\). The matching bijects the three lines of excess one on
+each side, giving six forms. Finally, two blocks of order three give
+\(m=5\), with all excesses one. Choose two high lines on each side
+for the block missing a corner, as above. The three remaining high
+lines on each side form a full block. There are
+\(\binom{5}{2}^{2}=100\) forms.
+
+\subsection{Normalizing the six projections}
+
+Let \(n(x)\) count residual words containing a label \(x\) of party
+\(P\). Write \(H_{PQ}(x,y)\) for the excess of the line fixing \(x,y\),
+with value zero on absent lines. For every other party \(Q\),
+\[
+  \sum_y H_{PQ}(x,y)=n(x)-2k(x).
+\]
+The right side is independent of \(Q\). Its positive values in party
+\(P\) give a partition of \(h\). Order these values decreasingly,
+naming their labels consecutively from zero. The four partitions
+constitute a profile. We may permute parties to sort the profile
+lexicographically, in increasing order for \(h=4\) and decreasing
+order for \(h=5\). Let \(G\) be the product over parties of the
+groups permuting labels of equal positive multiplicity.
+
+We construct the six arrays \(H_{PQ}\) in projection order
+\(AB,AC,AD,BC,BD,CD\), using the prescribed row and column sums.
+A graph is a choice of all six arrays satisfying the restrictions
+on complementary projections above. The following two procedures
+retain a representative of every \(G\)-orbit.
+
+For \(h=4\), list each end label as many times as its multiplicity.
+Match the two lists by every permutation, retaining the distinct
+arrays with the allowed entries and numbers of high lines. Every
+array arises by matching the occurrences cell by cell. For the
+three projections through \(A\), minimize each sorted list of pairs,
+with repetitions, over the label permutations at its other endpoint.
+Take triples of these minima. For each new triple mark every image
+obtained by permuting the labels of \(A\) and minimizing again at the
+other endpoints. This accounts for the entire orbit on the first
+three projections because the endpoint choices are independent.
+Enumerate compatible triples on \(BC,BD,CD\), marking images under
+precisely the permutations preserving the selected first triple.
+
+For \(h=5\), choose \(m=3,4,5\) distinct cells, giving \(5-m\) of
+them excess two and the others excess one. Test the sums and require
+equal \(m\) in complementary projections. At each projection keep the
+least sorted list of triples \((x,y,H_{PQ}(x,y))\) of positive cells
+in each orbit under the stabilizer of all previous choices. A party
+appearing for the first time contributes its full allowed group.
+Passing to the new stabilizer preserves coverage inductively.
+For each profile the sum of the resulting orbit sizes was checked
+against the product over splits of the counts of compatible pairs
+of arrays before symmetry reduction.
+
+The searches gave \(5{,}759\) graphs from \(23\) nonempty profiles at
+\(h=4\) and \(1{,}031{,}121\) from \(80\) at \(h=5\). A separate
+Burnside count recovered both totals. For each \(g\in G\), count
+compatible pairs of arrays fixed by \(g\) in each split, multiply the
+three counts, then average over \(G\) and sum over profiles. This
+checks the orbit counts before any block extensions.
+
+\subsection{Extending the three forms together}
+
+For each graph choose one form per split. A prescribed edge between
+two high lines in one split forces a word in the other two. In each
+of those splits, two high endpoints must give a prescribed edge,
+and a single high endpoint must be allowed a low neighbor. Two low
+endpoints pass this preliminary test. Testing all prescribed edges
+in all directions leaves \(1{,}750{,}802\) triples of forms for
+\(h=4\) and \(38{,}467\) for \(h=5\).
+
+Insert the union of the prescribed words. Each insertion updates all
+three splits, counting a word already present only once. Throughout
+the search enforce the following rules until no further change occurs.
+
+\begin{enumerate}
+\item Enforce the exact edge set between high lines. If a high line
+meets a low line, require its prescribed twin to meet the same line.
+Reject a missing twin designation or a second distinct low neighbor
+for the pair.
+\item Each low line has capacity two. Reject a low line meeting both
+a high and a low neighbor. On low lines every path of three edges
+forces the fourth corner of its ordinary square. Indeed, the middle
+row or column has two neighbors that must be twins.
+\item Reject more than \(18\) distinct residual lines in any projection
+or more than \(36+h\) words.
+\end{enumerate}
+
+At \(h=4\) we also bound partner counts during insertion. Let
+\(b_Q(x)\) count the distinct partners of \(x\) already required in
+party \(Q\). For every used \(x\) of \(P\),
+\[
+ k(x)\ \geq\ \max\bigl(2,\max_{Q\ne P} b_Q(x)\bigr).
+\]
+Indeed, one partner in every other party would permit only one word
+through \(x\), giving a singleton. Reject if these lower bounds in
+one party sum to more than \(18\), the final sum of the \(k(x)\).
+
+If any prescribed pair of high lines still lacks its common low
+neighbor, take the first such pair and try every unused opposite
+low line. A line already used could serve only if both its entries
+were reserved for this very pair, in which case its first entry
+would already have assigned it. Insert the chosen edge and repeat
+the forced steps. When every such pair has a neighbor, the forms
+account for all exceptional blocks in all three splits.
+
+Next select a line occurring just once. Its block must be ordinary.
+Try every opposite pair producing a new word within the line
+capacities and projection bounds, again propagating all consequences.
+The implementations favor a line with few available choices.
+They allow words differing in only one coordinate. At both branching
+stages a previously unseen label in any party may be given the next
+unused name. Indeed, all labels prescribed by the high lines have
+already been named. Forced twins and fourth corners use only labels
+already named or introduced by the current choice. Thus permuting
+unseen labels independently preserves every preceding decision.
+Inductively a feasible extension is represented in some child
+whenever branching occurs.
+
+For reproducibility, the search for missing low neighbors scans the
+six projections in reverse order for \(h=4\) and forward order for
+\(h=5\). In each projection it visits high lines in decreasing order
+of excess, breaking ties lexicographically. For ordinary lines the
+search scans the combined list of projections and lexicographically
+ordered pairs forward for \(h=4\) and backward for \(h=5\). It chooses
+the first line with the fewest options among those scanned, stopping
+the scan at zero or one. Here options are counted before
+the test on new names, propagation and the partner bound.
+
+For \(h=4\), the initial insertions and propagation leave \(1{,}048\)
+roots. The search visits \(44{,}058{,}800\) nodes including the choices
+of missing low neighbors. These figures use the full run, with no
+additional identification of roots on binary alphabets. For \(h=5\),
+the first search visits \(21{,}665\) nodes and emits \(8{,}491\) seeds
+with all exceptional blocks complete. Extending these seeds on
+ordinary lines visits \(12{,}477\) nodes.
+
+\subsection{Closed sets and the missing words}
+
+A branch closes when all exceptional blocks are complete and every
+represented line has reached its prescribed degree. If \(q\) words
+are present at closure, each projection then contains \((q-h)/2\)
+lines, since all its excess is present. The table gives all observed
+closures. The numbers count branches, possibly with repetitions.
+
+\begin{center}
+\begin{tabular}{rr@{\qquad\qquad}rr}
+\hline
+\multicolumn{2}{c}{\(h=4\)} & \multicolumn{2}{c}{\(h=5\)}\\
+\(q\) & Branches & \(q\) & Branches\\
+\hline
+12 & 18 & 13 & 3\\
+20 & 4 & 33 & 78\\
+24 & 574 & 37 & 25\\
+28 & \(24{,}619\) & 41 & 300\\
+32 & \(678{,}598\) & & \\
+36 & \(2{,}125{,}451\) & & \\
+40 & \(4{,}998{,}400\) & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:blocks}
+No global support minimum has \(p=18\) and \(h\in\{4,5\}\).
+\end{proposition}
+
+\begin{proof}
+At \(q=12\) and \(13\) the programs check that each party uses two
+labels and each projection uses all four pairs on these labels.
+In each split the resulting four rows and four columns are complete
+and isolated from all other words. Their unitary restrictions would
+give an \(\mathrm{AME}(4,2)\) after normalization, contrary to
+Lemma~\ref{lem:binary}.
+
+All four closures at \(q=20\) use at most three labels in each party,
+as checked in the enumeration. The eight complete lines in any one
+projection give these words total weight eight. Lemma~\ref{lem:cube}
+bounds the weight in this ternary cube by six.
+
+At any remaining short closure all further residual words must be
+disjoint from the closed set in every projection. Every exceptional
+block is already present, so each additional component consists
+entirely of ordinary squares in all three splits. At most sixteen
+words remain for \(h=4\) and at most eight for \(h=5\).
+Lemma~\ref{lem:ordinary} requires at least twenty-four in any such
+component of a global minimum.
+
+Finally, at \(q=36+h\), each projection has eighteen pairs left for
+the classical words. Select an uncovered pair and try every word
+through it whose six pairs are still uncovered. Remove those six
+pairs and recurse. This is exhaustive because exactly one classical
+word must cover the chosen pair. The search for \(h=4\) chooses the
+first uncovered \(AB\) pair, while that for \(h=5\) favors a pair
+with few choices across all projections. Exhausting one projection
+exhausts all six simultaneously. No branch gives a classical cover
+in either search.
+\end{proof}
+\section{Nineteen classical words at excess six}\label{sec:six}
+It remains to test $p=17,h=6$. Here $t=19$ and there must be exactly forty residual words. We enumerate the classical cells first, project the weight constraints onto three parties, then search for a subset of each residual domain. This allows arbitrary block sizes, any number of components, and words differing in only one coordinate.
+
+\subsection{Free pairs in the first projection}
+For each party sort the six deficits $k(x)$ increasingly. Name the parties with the two lexicographically least lists $A,B$ in that order. Only a lower bound by the $B$ list will be imposed on the other two, so they remain interchangeable. Form the binary $6\times6$ matrix of free $AB$ pairs. Its seventeen ones represent the free edges. Its nineteen zeros are the classical cells to be assigned $C,D$ labels.
+
+Enumerate the rows by increasing degree, breaking ties by their six-bit masks. Require a total of seventeen ones, no row or column of degree one, and the specified profile order. For each permutation of rows within degree classes, sort the column masks and record the resulting list of row masks. Retain the least list. This is constant on each orbit and realized by an allowed relabeling. When profiles tie we can keep both orientations.
+
+There are 3,618 representatives. A count check for each representative counts row permutations preserving the multiset of columns, then multiplies by the factorials of the multiplicities of identical columns. Dividing $(6!)^2$ by this stabilizer size gives the orbit size. Doubling only the terms with unequal profiles restores the other profile order. The sum is $1\,845\,939\,420$. An independent recurrence starts with six zero column totals and appends one labeled row at a time. Of the 64 possible subsets of columns, skip the six singletons. For each remaining subset increment the chosen totals, sort, and add the prior count to the new state. Keep total seventeen and no final degree one after six rows. Sorting preserves future counts because the full set of next rows is permutation invariant. This gives the same sum.
+
+\subsection{Perfect matchings encode the possible classical colors}
+For a fixed symbol $c$ in $C$, define
+\[
+                       M_c(a,b)=\sum_d |T_{abcd}|^2.
+\]
+The $AC$ and $BC$ norms make this matrix doubly stochastic. At any classical cell its value is one if the assigned color is $c$, zero otherwise.
+
+The support of a doubly stochastic matrix has a perfect matching. Indeed, a set of rows sends mass equal to its cardinality into columns of capacity one, so Hall's condition holds. Subtract the smallest weight on a matching from each of its positions and renormalize by the common remaining row sum unless this sum vanishes. Each step eliminates a positive entry. This gives a convex combination of permutation matrices. Every permutation with positive coefficient contains all unit entries and avoids all zeros. Every positive entry lies in some such permutation.
+
+Group the 720 permutations by their intersection with the nineteen classical cells. A class specifies the cells of one color and a list of subsets of free edges, one for each extending permutation. The common size of these subsets is its deficit. Select six classes whose classical cells partition the nineteen cells. Choose a class containing the first unassigned cell at each step. Once none remain, repeat the empty classical class as needed if available. This orders colors only by first appearance. Zero deficit is allowed as well.
+
+Exclude deficit one. If the minimum of the $B$ list is $b_0$, all six deficits must be at least $b_0$, with at most as many occurrences of $b_0$ as in $B$. Reject if the number of classical cells left exceeds $(6-b_0)$ times the number of unassigned colors. Test the full sorted profile at completion. The primary code applies two consequences of the next paragraph early. It rejects overlapping required edges while building the classes and checks coverage of the free edges before the final profile comparison. The same procedure applies to $D$.
+
+\subsection{Propagation and pairing}
+For each color the union of its free subsets gives the edges still possible for that color. Their intersection gives edges of weight one for the color in any compatible decomposition. Every free $AB$ edge has total weight one over the colors. Use the following rules to closure.
+\begin{enumerate}
+\item Reject an edge unavailable to every color or required by two different colors.
+\item If just one color can use an edge, that color must give it weight one. Retain only its permutations containing the edge.
+\item If a color requires an edge, remove every permutation using it in any other color. Reject an empty list of permutations.
+\end{enumerate}
+Fix decompositions obtained from a hypothetical solution. At initialization all their positive-coefficient permutations occur. If they occur before a step, the unit sum at the edge forces precisely the restrictions used by that step, so they all remain afterward. This induction permits fractional weights on free edges. In particular there is no need to choose six simultaneous disjoint matchings there.
+
+Let $F_C,F_D$ be the sets of edges with just one possible color in the respective final lists. They are disjoint, since otherwise a free pair would allow at most one word. One mask has size at most eight. Take it first by interchanging $C,D$ and, when both are that small, use nondecreasing numerical mask order. For each coloring record the pairs of classical cells of equal color. Intersecting the two records tests whether any $CD$ pair repeats. For each free edge use the Cartesian product of the two allowed color sets, deleting the already occupied $CD$ pairs. This produces a domain containing every possible residual word for this choice. A feasible domain must have seventeen lines with at least two candidates in each projection. There are only seventeen free lines in each, so all of them must survive.
+
+\subsection{Selecting the forty words}
+Keep a set $S$ of allowed words and $L\subseteq S$ of mandatory words. Start with the domain and $L=\varnothing$. Reject if $|L|>40$ or $|S|<40$. In each orientation, for each of its seventeen free lines $r$, let
+\[
+             m_r=\max(2,|L\cap r|),\qquad
+             u=40-\sum_r m_r .
+\]
+Reject negative $u$ or a lost line. A solution must select between $m_r$ and $m_r+u$ entries on $r$. Enumerate every subset of $S\cap r$ within these bounds containing $L\cap r$. If two chosen columns have fewer than two common allowed rows in $S$, discard this subset. They already meet at $r$, so their orthogonality would be impossible. Test every orientation.
+
+Reject if no eligible subset remains at any line. Otherwise delete the entries outside the union of its eligible subsets and require their intersection, updating the other five projections as well. Repeat until stable. Using older slack within a sweep can only weaken the upper bound as more entries become mandatory. A true support between $L$ and $S$ would itself supply an eligible subset at every step. It can therefore be lost at none of these operations.
+
+At a fixed point choose a line with fewest eligible subsets greater than one and branch on its whole subset, requiring all inside and deleting all outside on the line. This strictly reduces the number of undecided entries. A fully decided support passing these tests is counted conservatively as a survivor. In the program, a list of length 100 is used to store short branching lists. Every eligible subset contributes to the count, union and intersection. If no list of fewer than 100 choices is available on an unresolved board, the program aborts. An assertion also guards the bound of 24 optional positions per enumerated line. Both checks were enabled and neither stopped the run.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Stage & Count\\ \hline
+Single colorings after preliminary tests & 853,850,414\\
+After full profile comparison & 807,921,476\\
+After matching propagation & 740,745,188\\
+Candidate pairs of colorings & 158,907,673,065\\
+No repeated classical $CD$ pair & 1,110,377,060\\
+Sufficient candidates on every free line & 618,171\\
+Visits in the subset search & 3,607,819\\
+Surviving supports & 0\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:six}
+There is no support with $p=17,h=6$ satisfying all three unitarities.
+\end{proposition}
+\begin{proof}
+The free-pair enumeration retains a presentation of any putative state. Its two classical colorings have the required decompositions and hence give a retained domain, up to exchange of $C,D$. The true forty-word set would survive along at least one branch of the subset search. The last row of the enumeration excludes this.
+\end{proof}
+
+\subsection{Additional checks and their limits}
+A separate solver branches on one word at a time. A selected word on a row needs a mate, and the two columns then need a second common row. The solver collects possible rectangles, removes a word with no witness and, for a required word, requires every position shared by all its witnesses. It also uses the line minima and total size. This solver rejected all 618,171 domains in $2\,271\,861$ visits. A fresh replay regenerated the domains from the archived source and recovered the same totals. Both solvers use the same domain generator.
+
+\subsection{Reconstruction on all graphs}\label{sec:fresh}
+For a second implementation, begin again with the $6\times6$ free graphs. Generate rows by degree, and within a tie test every ordering when minimizing the sorted list of columns. Use the column prefixes to break ties during construction. The resulting $3\,618$ representatives agree with the primary list up to independent row and column permutations. Their orbit weights, including profile order, again sum to $1\,845\,939\,420$.
+
+For each color enumerate sets of nonattacking rooks on the classical cells, including the empty set. Each set leaves a bipartite graph on the rows and columns still missing that color. Compute the union and intersection of its perfect matchings by a recurrence. Choose a row and try every incident edge. Delete its two endpoints, rejecting a branch that strands another endpoint. Adjoin the edge to every completion of the smaller graph. The empty graph has just the empty matching. Grouping by the chosen edge partitions all completions, so taking unions and intersections across the viable choices gives exactly the required masks.
+
+Partition the nineteen cells using six such sets. At each step the least uncovered cell selects the next set. Append empty sets as needed. When a free edge belongs to a unique color, remove all competitors in its row and column for that color. When required by a color, remove it for all other colors. Recompute the masks until stable. This version defers the two early edge tests described in Section~9.2. It visits $3\,310\,881\,727$ single colorings after the profile test. After propagation the counts agree separately for each graph at four stages, from surviving single colorings through candidate domains. This comparison checks counts, not equality of every list.
+
+A new terminal checker branches by requiring or excluding a word. On each line the chosen entries must contain at least one compatible pair, and every chosen pair must have a second common neighbor. This forces a position common to all possible pairs. A required pair with only one other common neighbor forces both entries at that neighbor. All deletions and requirements are propagated in the six orientations. The checker explicitly tests fully specified supports. It rejected all $618\,171$ domains in $1\,281\,469$ visits. On binary subdomains it agreed with a separate exhaustive oracle on all $589\,824$ domain and target combinations. The tests concern support conditions only.
+
+A further calculation extended the earlier 64-graph check to all $3\,618$ graphs. It assigns colors cell by cell, enforcing singleton choices in the three pair projections without decomposing the weights into matchings. Interchanging the two color lists is allowed. After choosing a first coloring with at most eight forced edges, we use permutations within identical row and column neighborhoods to keep a least first coloring, relabeling symbols by first occurrence. The second coloring remains unrestricted apart from the necessary tests. A simultaneous relabeling preserves compatibility. The multiplicities need not agree with those of the primary search.
+
+This run tested $77\,735\,902\,059$ pairs and produced $4\,921$ domains on 56 graphs. The new terminal checker rejected all of them in $7\,073$ visits. Two graphs producing no domains in the matching search contribute seven domains here. Each admits a direct contradiction. Two words are mandatory because each lies on a line with only two available entries. In another split their two rows share just one allowed column, occupied by both forced words. Their inner product cannot vanish. For example, in the first case in \file{verification/extra.txt}, $2105$ and $3102$ are forced by $BD$ and $AD$ respectively. The $AD$ rows $25$ and $32$ have only the column $BC=10$ in common. The accompanying \file{forced.py} checks all seven.
+
+The implementations share definitions and necessary conditions. These internal checks do not establish that the mathematical reduction covers all complex states. They do remove the dependence of the final computational check on a single implementation of domain generation.
+\clearpage
+\section{The witness and conclusion}\label{sec:end}
+For the upper bound we use Table~I of Pandya \cite{Pandya}. In the transcribed array $W=\sqrt{72}\,\psi$, there are 30 entries equal to $1$, 18 equal to $-1$ and twelve equal to $\sqrt2$. The sum of squares is $72$. To test the two-party conditions, compute the row Gram matrix of $W$ in each of the six orientations. Represent $a+b\sqrt2$ by $(a,b)$, with multiplication
+\[
+                    (a,b)(c,d)=(ac+2bd,ad+bc).
+\]
+Every one of the $6\cdot36^2=7\,776$ entries equals its target in $2I_{36}$. This establishes the upper bound directly for the numerical array in the supplement. Reversing one sign gives twelve disagreements. The witness has $p=24$ and 48 residual words. With these target counts substituted, the subset search accepts its support. The separate word solver also accepts 96 test presentations with relabelings and additional optional words.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The witness shows $s_*\le60$. If $s_*<60$, choose a global minimum. Proposition~\ref{prop:cap} and equation~\eqref{eq:count} imply $17\le p\le23$ and $0\le h\le23-p$. Lemma~\ref{lem:order} leaves the cases in \secref{sec:orders}. Proposition~\ref{prop:zero} excludes zero excess, Proposition~\ref{prop:small} excludes two and three, Proposition~\ref{prop:blocks} excludes four and five, and Proposition~\ref{prop:six} excludes six. Thus the lower bound agrees with the witness.
+\end{proof}
+
+The conclusion concerns the number of nonzero coordinates in a tensor product of local orthonormal bases. It also gives the same minimum when restricted to real states and real orthonormal bases because the attaining example is real. The argument does not classify minimizers or determine their tensor ranks or circuit complexity.
+
+\subsection{Reproducibility and limitations}
+The accompanying source package contains the integer checks, the original intermediate notes, archived transcripts, the witness data and a section-by-section guide in \file{REPRODUCE.md}. The historical notes record intermediate thresholds. The present proof uses the stronger bound of Proposition~\ref{prop:cap} throughout and the consolidated ordinary-component computation in \secref{sec:ordinary}. These replace several earlier case splits. The numerical inputs are included in the package. No external data service is required.
+
+In \file{supplement}, run \mbox{\file{python3 -B audit.py}} for quick checks or \mbox{\file{python3 -B audit.py -{}-all}} for the original audit. For the new checks use \file{python3 -B verification/verify.py all} from the package root. Use Python 3.9 or later with assertions enabled, and a C++17 compiler supporting unsigned 128-bit integers. The individual flags and paths to the original programs are given in the guide. Output comparisons serve as regression tests after enumeration. The proof depends on the validity of the reductions and on the implementations exhausting the stated finite sets. The computations use integer and set operations with no numerical feasibility tolerance. The exclusions do not rely on randomized searches, interrupted runs or unverified model reports.
+
+The most useful further checks would be an external derivation of the reversal argument in \secref{sec:packing}, a review of the exceptional-block completions in \secref{sec:blocks}, and an independent audit of the full proof. The paper has had no independent human verification of the complete argument or formal proof-assistant verification.
+
+\subsection{Contributions and generative AI disclosure}
+Tyler Goodell initiated and directed the project. He set the research goals and resource limits, selected this problem from AI-assisted proposals, requested successive attempts to improve the lower bound and challenge the arguments, relayed critiques between systems, and requested preparation of this manuscript with explicit disclosure.
+
+OpenAI ChatGPT and Codex, including parallel AI agents, performed the substantive mathematical and computational work under that direction. Codex based on GPT-6 prepared this draft. The AI systems searched the literature, developed the proposed proof strategy, derived and revised lemmas, designed and implemented the enumerations, ran software, interpreted results, challenged arguments, and drafted, edited and typeset the paper and supplement. This use extended to the central mathematical arguments and the code on which the claim depends.
+
+Goodell also supplied feedback from Anthropic Claude, Google Gemini and xAI Grok on intermediate versions. These exchanges included objections as well as reports of partial checks. Their self-reported executions were not independently established here and do not constitute peer review. Precise model and version identifiers are unavailable for some sessions. AI systems are not listed as authors. The byline identifies the human project lead. Separate OpenAI agents coded the new graph generator and terminal checker in Section~9.6 from written descriptions within this project. The AI that developed the generator had access to earlier project discussions and reported counts. These runs are internal implementation checks. Goodell has not personally verified the full proof or all computations.
+
+\begin{thebibliography}{9}
+\bibitem{Stinson}
+D. R. Stinson, A short proof of the nonexistence of a pair of orthogonal Latin squares of order six, \emph{J. Combin. Theory Ser. A} \textbf{36}, 373--376 (1984).
+\href{https://doi.org/10.1016/0097-3165(84)90044-X}{doi:10.1016/0097-3165(84)90044-X}.
+
+\bibitem{Rather}
+S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzio\'c, A. Lakshminarayan and K. \.Zyczkowski, Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem, \emph{Phys. Rev. Lett.} \textbf{128}, 080507 (2022).
+\href{https://doi.org/10.1103/PhysRevLett.128.080507}{doi:10.1103/PhysRevLett.128.080507}.
+
+\bibitem{Pandya}
+P. Pandya, Euler's thirty-six officers need not all be entangled: real AME(4,6), families and classification (2026).
+\href{https://arxiv.org/abs/2610.16673v2}{arXiv:2610.16673v2}, Table~I and Sec.~VI.
+
+\bibitem{Bruzda}
+W. Bruzda, Geomagic square representation of a real AME(4,6) state (2026).
+\href{https://arxiv.org/abs/2610.16882}{arXiv:2610.16882}.
+
+\bibitem{Real}
+S. A. Rather, \emph{Real AME(4,6) state}, computational repository.
+\href{https://github.com/suhailahmadrather/Real-AME-4-6-state}{Source and examples on GitHub}.
+
+\bibitem{Dexter}
+Unverified prior-work lead. The project notes refer to \href{https://github.com/cole-dexter/research/pull/98}{cole-dexter/research, pull request 98}. The linked material could not be retrieved for inspection. No result from it is invoked.
+
+\bibitem{HLVC}
+P. Horodecki, M. Lewenstein, G. Vidal and I. Cirac, Operational criterion and constructive checks for the separability of low-rank density matrices, \emph{Phys. Rev. A} \textbf{62}, 032310 (2000).
+\href{https://doi.org/10.1103/PhysRevA.62.032310}{doi:10.1103/PhysRevA.62.032310}.
+\end{thebibliography}
+\end{document}

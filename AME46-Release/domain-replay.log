@@ -1,0 +1,12 @@
+2 Counter({'tables': 96, 'admissible': 16, (0, 0, 0): 8, (2, 2, 2): 8})
+3 Counter({'tables': 73873, 'admissible': 864, 'mass contradiction': 864})
+excess 4 profiles 23 orbits 5759
+excess 5 profiles 80 orbits 1031121
+Additional words permitted by the free lines 228
+96 domains 96 nodes 96 survive
+48 domains 48 nodes 0 survive
+29036 domains 29036 nodes 0 survive
+7081 domains 7897 nodes 0 survive
+2578 domains 2578 nodes 0 survive
+579476 domains 2232350 nodes 0 survive
+Reconstructed the complete terminal set and checked the sample selection.
