@@ -1,0 +1,19 @@
+p=18
+Profiles 80 graphs 1031121
+total graphs 1031121 triples 38467 nodes 21665 seeds 8491
+13 3
+25 32
+28 72
+30 160
+31 706
+32 3
+33 5800
+34 1052
+36 360
+37 72
+39 75
+41 156
+8491 seeds 12477 nodes 0 completions [13 3] [33 78] [37 25] [41 300]
+unexpected short or malformed branches 0
+
+Requested checks passed.

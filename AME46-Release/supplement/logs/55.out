@@ -1,0 +1,46 @@
+prior/prior/audit/stars
+prior/prior/audit/stars_alt
+Saturated t=22 Counter({'no compatible pair': 1384, 'conflicting forced words': 16})
+h4/rounds
+4 full rows. Packings 5062632, covered 3676184, assignments 8250420, no degree one 430788, live 2592
+5 full rows. Packings 16020, covered 16020, assignments 336384, no degree one 0, live 0
+Full prefixes: 49 26494 146286 14904
+Excluded by local rotation [(36, 960), (40, 768), (44, 864)]
+h4/subsets
+4 full rows. Packings 5062632, covered 3676184, assignments 8250420, no degree one 430788, live 2592
+5 full rows. Packings 16020, covered 16020, assignments 336384, no degree one 0, live 0
+Full prefixes: 49 26494 146286 14904
+Excluded by local rotation [(36, 960), (40, 768), (44, 864)]
+All star packings at t=18 30254
+At least two candidates per free line 3220
+Surviving words and multiplicities [(0, 71), (1, 128), (2, 188), (3, 136), (4, 400), (5, 136), (6, 260), (8, 426), (10, 120), (11, 136), (12, 200), (13, 166), (17, 48), (18, 60), (19, 128), (21, 384), (23, 168), (32, 5), (34, 60)]
+Maximum 34 required 36
+slices/slices
+patterns 144 orbits 2
+domain 41472000
+root 000 011 101 122 212 220  cliques of size 1 to 6 1 17996 99912 52180 5374 0
+root 000 011 102 121 212 220  cliques of size 1 to 6 1 29896 305100 157452 16248 0
+
+slices/independent
+patterns 144
+1 17996 99912 52180 5374 0
+1 29896 305100 157452 16248 0
+
+k2/expanded
+seeds 37774 visited 6188898
+16 20
+24 624
+28 696
+32 3840
+36 96
+classical completions at size 36 0
+
+k2/expanded_alt
+closed size 16 count 20 classical completions see proof
+closed size 24 count 624 classical completions see proof
+closed size 28 count 696 classical completions see proof
+closed size 32 count 3840 classical completions see proof
+closed size 36 count 96 classical completions 0
+normalized seeds 37774 nodes 6201033 closed 5276
+
+All extension checks passed.

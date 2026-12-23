@@ -1,0 +1,26 @@
+nonzeros 60 coefficient counts Counter({(1, 0): 30, (-1, 0): 18, (0, 1): 12})
+failed entries of 7776 0 []
+failed entries after sign flip 12
+Packing implementations agree. Columns give t, initial, propagated, reached.
+18 30254 3220 3220
+19 272540 2488 7636
+20 0 72 3265
+21 2759477 1068 2404
+22 0 80 1400
+24 0 0 480
+25 0 0 420
+32 0 792 14076
+Verified terminal branch counts [(20, 3265), (21, 2404), (22, 1400), (24, 480), (25, 420), (32, 14076)]
+closed size 16 count 20 classical completions see proof
+closed size 24 count 624 classical completions 0
+closed size 28 count 696 classical completions 0
+closed size 32 count 3840 classical completions 0
+normalized seeds 37774 nodes 2122668 closed 5180
+Independent component search
+seeds 37774 visited 2083816
+16 20
+24 624
+28 696
+32 3840
+classical completions above size 16 0
+All finite checks passed. The analytical steps are in README.md.

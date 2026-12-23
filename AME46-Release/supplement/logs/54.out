@@ -1,0 +1,13 @@
+Survivors among 16 high-pair patterns [(False, (0, 0, 0)), (False, (1, 1, 1))]
+Running tails
+size 20 0101 0110 0122 1001 1010 1022 2201 2210 0011 0212 1100 1202 2021 2120 0221 1220 2012 2102 0000 1111
+size 32 0101 0110 0133 1001 1010 1033 2201 2210 0011 0313 1100 1303 2021 2120 0331 1330 2012 2102 3032 3302 3230 3320 3203 3023 0000 1111 4123 4213 4321 4132 4312 4231
+seeds 625 after closure 163 visits 103797
+n 20 count 1
+n 32 count 24
+No size-32 remainder can be completed. Size-20 projections all complete 3 by 3.
+Running independent
+cases 625 visits 335089 completions 0
+20 1
+32 24
+Both finite checks for the 53-term extension passed.

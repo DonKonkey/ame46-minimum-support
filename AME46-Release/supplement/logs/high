@@ -1,0 +1,2 @@
+2 Counter({'tables': 96, 'admissible': 16, (0, 0, 0): 8, (2, 2, 2): 8})
+3 Counter({'tables': 73873, 'admissible': 864, 'mass contradiction': 864})

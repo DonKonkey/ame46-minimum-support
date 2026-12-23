@@ -1,0 +1,11 @@
+44 initial permutations, identical sets within each cycle type Counter({('3', '2475'): 24, ('1', '2608'): 20})
+Distinct normalized candidate lists [(20, 3115), (21, 1300), (22, 590), (24, 20), (25, 20), (32, 38)]
+Accept 48-term residual in known example, reject after one term is removed.
+initial paths 9117 visited 3974619
+8 1
+16 20
+24 624
+28 696
+32 3840
+classical completions above size 16 0
+All adversarial finite checks passed.

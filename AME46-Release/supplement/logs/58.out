@@ -1,0 +1,208 @@
+Three full rows [] all 49 26494 575 roots 332339 rows 23283679 pair 109306806 packs 4698498 kvalid 1511 live
+Counter({'no compatible pair': 171, 'conflicting forced words': 80})
+[((42, 'rotation'), 18), ((60, 'binary restriction'), 1242)]
+Three full rows ['-DALTERNATE'] all 49 26494 575 roots 332339 rows 23283679 pair 109306806 packs 4698498 kvalid 1511 live
+Counter({'no compatible pair': 171, 'conflicting forced words': 80})
+[((42, 'rotation'), 18), ((60, 'binary restriction'), 1242)]
+tails
+size 20 0101 0110 0122 1001 1010 1022 2201 2210 0011 0212 1100 1202 2021 2120 0221 1220 2012 2102 0000 1111
+size 40 0101 0110 0122 1001 1010 1022 2201 2210 0011 0212 1100 1202 2021 2120 0221 1220 2012 2102 0003 0330 0344 0434 0443 1441 1415 1145 3030 3435 3044 3345 3300 3404 4034 4304 4335 4043 4403 4115 4141 4411
+size 36 0101 0110 0122 1001 1010 1022 2201 2210 0011 0212 1100 1202 2021 2120 0221 1220 2012 2102 0033 0303 0330 3003 3300 3030 1144 3344 1441 3443 4141 4343 1414 4114 3434 4411 4334 4433
+size 32 0101 0110 0133 1001 1010 1033 2201 2210 0011 0313 1100 1303 2021 2120 0331 1330 2012 2102 3032 3302 3230 3320 3203 3023 4132 4312 4231 4123 4213 4321 0000 1111
+seeds 625 after closure 163 visits 18739468
+n 20 count 1
+n 32 count 24
+n 36 count 1296
+n 40 count 22272
+No size-40 remainder can be completed. Size-20 projections all complete 3 by 3.
+
+independent
+cases 625 visits 22391027 completions 0
+20 1
+32 24
+36 1296
+40 22272
+
+Excess five
+0444 2
+0555 3
+0666 7
+1222 1
+1224 6
+1244 18
+1333 8
+1334 36
+1335 20
+1344 80
+1345 62
+1355 57
+1444 126
+1445 120
+1455 158
+1555 460
+1556 132
+1566 146
+1666 162
+2222 8
+2223 14
+2224 32
+2225 15
+2233 81
+2234 56
+2235 74
+2244 122
+2245 73
+2255 117
+2333 216
+2334 374
+2335 257
+2344 302
+2345 466
+2355 520
+2444 618
+2445 804
+2446 112
+2455 2067
+2456 495
+2466 404
+2555 5554
+2556 2136
+2566 1552
+2666 1074
+3333 308
+3334 1105
+3335 642
+3336 15
+3344 2196
+3345 1912
+3346 63
+3355 2711
+3356 475
+3366 376
+3444 2489
+3445 4694
+3446 424
+3455 9297
+3456 2257
+3466 1570
+3555 27400
+3556 11520
+3566 7158
+3666 4152
+4444 5738
+4445 12722
+4446 3819
+4455 36686
+4456 14098
+4466 8588
+4555 109966
+4556 49725
+4566 27182
+4666 13648
+5555 350887
+5556 165996
+5566 81240
+5666 36194
+6666 14721
+444 graphs 0 triples 0 nodes 0 seeds 0
+555 graphs 2 triples 0 nodes 0 seeds 0
+666 graphs 5 triples 0 nodes 0 seeds 0
+1222 graphs 12 triples 0 nodes 0 seeds 0
+1224 graphs 13 triples 0 nodes 0 seeds 0
+1244 graphs 19 triples 0 nodes 0 seeds 0
+1333 graphs 37 triples 0 nodes 0 seeds 0
+1334 graphs 45 triples 0 nodes 0 seeds 0
+1335 graphs 81 triples 0 nodes 0 seeds 0
+1344 graphs 101 triples 0 nodes 0 seeds 0
+1345 graphs 181 triples 0 nodes 0 seeds 0
+1355 graphs 243 triples 0 nodes 0 seeds 0
+1444 graphs 300 triples 0 nodes 0 seeds 0
+1445 graphs 426 triples 2 nodes 0 seeds 0
+1455 graphs 546 triples 2 nodes 0 seeds 0
+1555 graphs 704 triples 2 nodes 0 seeds 0
+1556 graphs 1164 triples 2 nodes 0 seeds 0
+1566 graphs 1296 triples 2 nodes 0 seeds 0
+1666 graphs 1442 triples 2 nodes 0 seeds 0
+2222 graphs 1604 triples 2 nodes 0 seeds 0
+2223 graphs 1612 triples 5 nodes 3 seeds 3
+2224 graphs 1626 triples 5 nodes 3 seeds 3
+2225 graphs 1658 triples 5 nodes 3 seeds 3
+2233 graphs 1673 triples 5 nodes 3 seeds 3
+2234 graphs 1754 triples 5 nodes 3 seeds 3
+2235 graphs 1810 triples 5 nodes 3 seeds 3
+2244 graphs 1884 triples 5 nodes 3 seeds 3
+2245 graphs 2006 triples 5 nodes 3 seeds 3
+2255 graphs 2079 triples 5 nodes 3 seeds 3
+2333 graphs 2196 triples 5 nodes 3 seeds 3
+2334 graphs 2412 triples 5 nodes 3 seeds 3
+2335 graphs 2786 triples 5 nodes 3 seeds 3
+2344 graphs 3043 triples 5 nodes 3 seeds 3
+2345 graphs 3345 triples 5 nodes 3 seeds 3
+2355 graphs 3811 triples 5 nodes 3 seeds 3
+2444 graphs 4331 triples 5 nodes 3 seeds 3
+2445 graphs 4949 triples 5 nodes 3 seeds 3
+2446 graphs 5753 triples 5 nodes 3 seeds 3
+2455 graphs 5865 triples 5 nodes 3 seeds 3
+2456 graphs 7932 triples 5 nodes 3 seeds 3
+2466 graphs 8427 triples 5 nodes 3 seeds 3
+2555 graphs 8831 triples 5 nodes 3 seeds 3
+2556 graphs 14385 triples 5 nodes 3 seeds 3
+2566 graphs 16521 triples 5 nodes 3 seeds 3
+2666 graphs 18073 triples 5 nodes 3 seeds 3
+3333 graphs 19147 triples 17 nodes 3 seeds 3
+3334 graphs 19455 triples 17 nodes 3 seeds 3
+3335 graphs 20560 triples 17 nodes 3 seeds 3
+3336 graphs 21202 triples 17 nodes 3 seeds 3
+3344 graphs 21217 triples 17 nodes 3 seeds 3
+3345 graphs 23413 triples 17 nodes 3 seeds 3
+3346 graphs 25325 triples 17 nodes 3 seeds 3
+3355 graphs 25388 triples 17 nodes 3 seeds 3
+3356 graphs 28099 triples 27 nodes 3 seeds 3
+3366 graphs 28574 triples 27 nodes 3 seeds 3
+3444 graphs 28950 triples 27 nodes 3 seeds 3
+3445 graphs 31439 triples 27 nodes 3 seeds 3
+3446 graphs 36133 triples 27 nodes 3 seeds 3
+3455 graphs 36557 triples 27 nodes 3 seeds 3
+3456 graphs 45854 triples 40 nodes 3 seeds 3
+3466 graphs 48111 triples 46 nodes 3 seeds 3
+3555 graphs 49681 triples 52 nodes 3 seeds 3
+3556 graphs 77081 triples 230 nodes 3 seeds 3
+3566 graphs 88601 triples 294 nodes 3 seeds 3
+3666 graphs 95759 triples 368 nodes 3 seeds 3
+4444 graphs 99911 triples 490 nodes 3 seeds 3
+4445 graphs 105649 triples 686 nodes 1532 seeds 198
+4446 graphs 118371 triples 694 nodes 1544 seeds 206
+4455 graphs 122190 triples 695 nodes 1544 seeds 206
+4456 graphs 158876 triples 700 nodes 1544 seeds 206
+4466 graphs 172974 triples 701 nodes 1544 seeds 206
+4555 graphs 181562 triples 701 nodes 1544 seeds 206
+4556 graphs 291528 triples 1001 nodes 1544 seeds 206
+4566 graphs 341253 triples 1121 nodes 1544 seeds 206
+4666 graphs 368435 triples 1252 nodes 1544 seeds 206
+5555 graphs 382083 triples 1672 nodes 1582 seeds 206
+5556 graphs 732970 triples 5699 nodes 2080 seeds 266
+5566 graphs 898966 triples 8585 nodes 2150 seeds 266
+5666 graphs 980206 triples 12451 nodes 2177 seeds 266
+6666 graphs 1016400 triples 19673 nodes 2229 seeds 266
+total graphs 1031121 triples 38467 nodes 2405 seeds 266
+13 3
+25 32
+28 72
+30 60
+31 22
+33 68
+37 9
+266 seeds 964 nodes 0 completions [13 3] [33 78] [37 25]
+unexpected short or malformed branches 0
+
+All parties have a saturated label 2404 {'no compatible pair': 2332, 'conflicting forced words': 72}
+rounds
+4 full rows. Packings 18036564, covered 17231484, assignments 53024868, no degree one 39168, live 0
+5 full rows. Packings 13896, covered 13896, assignments 449928, no degree one 0, live 0
+Full prefixes: 49 26494 146286 14904
+subsets
+4 full rows. Packings 18036564, covered 17231484, assignments 53024868, no degree one 39168, live 0
+5 full rows. Packings 13896, covered 13896, assignments 449928, no degree one 0, live 0
+Full prefixes: 49 26494 146286 14904
+
+All support-57 checks passed.

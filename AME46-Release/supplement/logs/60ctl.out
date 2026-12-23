@@ -1,0 +1,5 @@
+nonzeros 60 coefficient counts Counter({(1, 0): 30, (-1, 0): 18, (0, 1): 12})
+failed entries of 7776 0 []
+failed entries after sign flip 12
+Support control, p=24, residual size 48, accepted.
+Requested checks passed.

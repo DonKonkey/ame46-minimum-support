@@ -1,0 +1,77 @@
+Two degree-two rows, graphs by number of saturated B symbols [(0, 105), (1, 235), (2, 36), (3, 2)]
+Colorings, after profile test, after propagation, pairs, distinct CD, domains
+[2968506983, 652313488, 44740514, 4250050064, 5036398, 719]
+719 domains [('conflict', 157), ('no pair', 556), ('rotation', 6)]
+Excess four
+root classes 1048
+graphs 5759 layouts 1750802 starts 1048 nodes 44058800
+size 12 count 18
+size 20 count 4
+size 24 count 574
+size 28 count 24619
+size 32 count 678598
+size 36 count 2125451
+size 40 count 4998400
+unexpected 0 covers 0
+root classes 990
+graphs 5759 layouts 1750802 starts 1048 nodes 5718396
+size 12 count 4
+size 20 count 4
+size 24 count 64
+size 28 count 2647
+size 32 count 70053
+size 36 count 186738
+size 40 count 674116
+unexpected 0 covers 0
+
+six/three
+all 49 26494 575 roots 332339 rows 23283679 pair 483875599 packs 87295491 kvalid 965 live
+965 domains [('conflict', 878), ('no pair', 85), ('rotation', 2)]
+six/more
+4 full rows. Packings 25106430, covered 25106430, assignments 155207226, no degree one 2545416, live 18216
+5 full rows. Packings 14904, covered 14904, assignments 900792, no degree one 0, live 0
+Full prefixes: 49 26494 146286 14904
+18216 domains [('conflict', 16872), ('rotation', 1344)]
+Saturated in all parties
+3265 domains [('no pair', 3260), ('round all', 5)]
+k2/scan
+seeds 1616 visited 1790305
+16 4
+24 24
+28 8
+32 368
+36 48
+40 4744
+44 480
+classical completions at size 44 0
+
+k2/twin
+closed size 16 count 4 classical completions see proof
+closed size 24 count 24 classical completions see proof
+closed size 28 count 8 classical completions see proof
+closed size 32 count 368 classical completions see proof
+closed size 36 count 48 classical completions see proof
+closed size 40 count 4744 classical completions see proof
+closed size 44 count 480 classical completions 0
+normalized seeds 1616 nodes 1913678 closed 5676
+
+slices/slices
+local k=2 at 20: visits 413466, size 16 256, size 20 0
+second slices 17996 search visits 587207
+16 4
+24 2040
+28 3504
+32 1152
+36 9480
+40 6144
+closed at size 44: 0
+second slices 29896 search visits 1411365
+16 12
+24 5976
+28 11520
+32 3456
+36 29160
+40 18432
+closed at size 44: 0
+
+All new checks for support 58 passed.
