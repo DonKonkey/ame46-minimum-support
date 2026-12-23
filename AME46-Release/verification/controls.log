@@ -1,0 +1,5 @@
+self-test passed cases=589824 positive=3120 negative=586704 visits=604029
+synthetic 1 lines=17 target=40 read=1 visited=1 survivors=1
+synthetic 2 lines=17 target=40 read=1 visited=21 survivors=1
+synthetic 3 lines=17 target=40 read=1 visited=1 survivors=0
+requested checks passed

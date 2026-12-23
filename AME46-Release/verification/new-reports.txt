@@ -1,0 +1,12 @@
+0 boards 3618 labelled 1845939420
+0 lines=17 target=40 read=577625 visited=1239717 survivors=0
+1 boards 3618 labelled 1845939420
+1 lines=17 target=40 read=4015 visited=4069 survivors=0
+2 boards 3618 labelled 1845939420
+2 lines=17 target=40 read=6934 visited=6934 survivors=0
+3 boards 3618 labelled 1845939420
+3 lines=17 target=40 read=28156 visited=28156 survivors=0
+4 boards 3618 labelled 1845939420
+4 lines=17 target=40 read=1205 visited=1205 survivors=0
+5 boards 3618 labelled 1845939420
+5 lines=17 target=40 read=236 visited=1388 survivors=0
