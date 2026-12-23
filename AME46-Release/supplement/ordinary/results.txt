@@ -1,0 +1,44 @@
+slices/slices.cpp input sha256 2df0987ffdf6158d008cbcceea68b1eaa6dcfb19f13d2415fbcd36004fcc6fbf
+Classical cover controls passed
+second slices 17996 search visits 587207
+16 4
+24 2040
+28 3504
+32 1152
+36 9480
+40 6144
+closed at size 44: 0
+size 36 cover tests 9480 successes 0
+size 40 cover tests 6144 successes 0
+size 44 cover tests 0 successes 0
+second slices 29896 search visits 1411365
+16 12
+24 5976
+28 11520
+32 3456
+36 29160
+40 18432
+closed at size 44: 0
+size 36 cover tests 29160 successes 0
+size 40 cover tests 18432 successes 0
+size 44 cover tests 0 successes 0
+k2/scan.cpp input sha256 89fedd58a443fcbf730950e05afbc715f4211c2fcc94f4f1902a03eaa9c50d94
+seeds 1616 visited 1790305
+16 4
+24 24
+28 8
+32 368
+36 48
+40 4744
+44 480
+classical completions at sizes 36, 40, 44 combined 0
+k2/twin.cpp input sha256 41a3861dbc3c1d31888b4a5ca1d141338d91c8c56267a5081adb7d9a652fbc91
+closed size 16 count 4 classical completions see proof
+closed size 24 count 24 classical completions see proof
+closed size 28 count 8 classical completions see proof
+closed size 32 count 368 classical completions see proof
+closed size 36 count 48 classical completions 0
+closed size 40 count 4744 classical completions 0
+closed size 44 count 480 classical completions 0
+normalized seeds 1616 nodes 1913678 closed 5676
+All three ordinary-component checks passed.
