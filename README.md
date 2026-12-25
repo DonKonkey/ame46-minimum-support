@@ -31,3 +31,9 @@ The [catalogue's AI-assisted technical review](https://github.com/jpbruneton/ope
 A reviewer should trace a hypothetical state with 20 or more isolated entries through the intermediate packing and coloring steps, and verify that every admissible smaller support reaches a tested branch of the remaining searches. Some checks start from supplied seeds or domains, and some are sampled. No missed case emerged in the targeted audit, but complete coverage and the theorem still await independent verification. No priority claim is made.
 
 I welcome specific objections, including an omitted case, an invalid reduction or an input that reproduces a problem. Please open an issue with the first affected step.
+
+## Additional verification supplement (25 December 2026)
+
+- [Proposition 11 — alternative proof and verification supplement](https://github.com/DonKonkey/ame46-minimum-support/releases/tag/v1.1.0-prop11-supplement)
+
+This separate pre-release contains a strengthened mixing restriction, an alternative computer-assisted derivation of the classical-entry cap, the reproducibility package and verified FreeTSA receipt. The computational replay and independent checks of small symmetry and profile reductions passed. Independent verification of the full enumeration, the remaining proof and its later domains is still open.
